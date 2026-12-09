@@ -1,99 +1,47 @@
-'use client'
-import { cn } from '@/lib/utils'
-import AnimatedText from './ui/animated-text'
-import { getCldVideoUrl } from 'next-cloudinary'
-import { Montagu_Slab } from 'next/font/google'
-import { useEffect, useRef, useState } from 'react'
-import { useReducedMotion } from '@/hooks/use-reduced-motion'
-import { Pause, Play } from 'lucide-react'
-import { heroContent, heroFrame, heroHeading, heroTitle } from './hero-layout'
+import Image from 'next/image'
+import Link from 'next/link'
+import { ArrowUpRight } from 'lucide-react'
+import fashion from '@/public/pexels-kowalievska-1040173.jpg'
 
-const font = Montagu_Slab({ weight: '500', subsets: ['latin'] })
-const videoSrc = getCldVideoUrl({
-  width: 1920,
-  height: 1080,
-  src: 'sellit-media/hero/laptop-unboxing-hd',
-})
-
-export function Hero({
-  children,
-  className,
-}: {
-  children: React.ReactNode
-  className?: string
-}) {
-  const video = useRef<HTMLVideoElement>(null)
-  const reducedMotion = useReducedMotion()
-  const [playing, setPlaying] = useState(false)
-  const [failed, setFailed] = useState(false)
-  useEffect(() => {
-    const element = video.current
-    if (!element) return
-    if (reducedMotion !== false) element.pause()
-    else {
-      // Adding autoplay after media has loaded does not reliably start playback.
-      void element.play().catch((error: DOMException) => {
-        if (error.name === 'NotAllowedError' || error.name === 'AbortError') {
-          // Browser policy can require a gesture; the Play control remains available.
-          setPlaying(false)
-        } else {
-          console.warn('Background video could not start', error)
-          setFailed(true)
-        }
-      })
-    }
-  }, [reducedMotion])
+export function Hero() {
   return (
-    <section aria-labelledby="hero-heading" className={heroFrame}>
-      <video
-        ref={video}
-        src={videoSrc}
-        autoPlay={reducedMotion === false}
-        loop
-        muted
-        playsInline
-        aria-hidden="true"
-        onPlay={() => setPlaying(true)}
-        onPause={() => setPlaying(false)}
-        onError={() => setFailed(true)}
-        className="absolute inset-0 h-full w-full object-cover"
-        poster="/laptop-unboxing-hd.jpg"
-      />
-      <div className={cn(heroContent, font.className, className)}>
-        <AnimatedText
-          as="h1"
+    <section
+      aria-labelledby="hero-heading"
+      className="grid overflow-hidden rounded-3xl bg-[#173b34] text-[#fffaef] md:grid-cols-[1.05fr_1fr]"
+    >
+      <div className="flex flex-col items-start justify-center px-6 py-12 sm:p-12 lg:p-16">
+        <p className="mb-5 text-xs font-bold tracking-[0.22em] text-[#ffd5a9] uppercase">
+          The Thrift marketplace
+        </p>
+        <h1
           id="hero-heading"
-          className={heroHeading}
-          text={heroTitle}
-          delim="|"
-        />
-        {children}
-      </div>
-      {!failed && (
-        <button
-          type="button"
-          aria-label={`${playing ? 'Pause' : 'Play'} background video`}
-          className="absolute bottom-5 right-6 flex min-h-11 items-center gap-2 rounded-md border border-border bg-background/75 backdrop-blur-xl px-4 text-sm text-foreground shadow-sm hover:bg-accent/90 hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-          onClick={async () => {
-            if (!video.current) return
-            if (playing) video.current.pause()
-            else {
-              try {
-                await video.current.play()
-              } catch {
-                setFailed(true)
-              }
-            }
-          }}
+          className="font-serif text-[clamp(2.75rem,6.8vw,6.4rem)] leading-[0.98] tracking-[-0.065em]"
         >
-          {playing ? (
-            <Pause aria-hidden="true" size={16} />
-          ) : (
-            <Play aria-hidden="true" size={16} />
-          )}
-          {playing ? 'Pause video' : 'Play video'}
-        </button>
-      )}
+          Find your
+          <br />
+          next favorite.
+        </h1>
+        <p className="mt-6 max-w-sm text-base leading-relaxed text-[#ecede3] sm:text-lg">
+          Shop fashion, electronics, and everyday essentials from independent
+          sellers.
+        </p>
+        <Link
+          href="/products"
+          className="mt-8 inline-flex min-h-12 items-center gap-3 rounded-full bg-[#ffc18e] px-6 font-bold text-[#242419] hover:bg-[#ffd5ae]"
+        >
+          Shop all products <ArrowUpRight size={18} aria-hidden="true" />
+        </Link>
+      </div>
+      <div className="relative min-h-56 sm:min-h-80 md:min-h-full">
+        <Image
+          src={fashion}
+          alt=""
+          fill
+          priority
+          sizes="(min-width: 1440px) 680px, (min-width: 768px) 48vw, 100vw"
+          className="object-cover object-[center_40%]"
+        />
+      </div>
     </section>
   )
 }

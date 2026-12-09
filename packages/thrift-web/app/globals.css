@@ -291,3 +291,55 @@ body {
   /* Hack to stop the theme toggle from messing with layout */
   border: 0.015pt solid transparent;
 }
+
+@font-face {
+  font-family: 'Montagu Slab';
+  src: url('/fonts/montagu_slab.woff2') format('woff2');
+  font-display: swap;
+}
+
+:root {
+  --background: #f9f6ee;
+  --foreground: #242b25;
+  --card: #fffdf7;
+  --popover: #fffdf7;
+  --primary: #225447;
+  --primary-foreground: #fffdf7;
+  --muted: #eeebe1;
+  --muted-foreground: #555e53;
+  --accent: #e3eee3;
+  --accent-foreground: #234d40;
+  --border: #dddace;
+  --input: #cbc8ba;
+  --ring: #225447;
+  --font-serif: 'Montagu Slab', Georgia, serif;
+}
+
+.dark {
+  --background: #16201c;
+  --foreground: #f4f2e8;
+  --card: #202d27;
+  --popover: #202d27;
+  --primary: #a8d9bd;
+  --primary-foreground: #14271e;
+  --muted: #293831;
+  --muted-foreground: #b8c6ba;
+  --accent: #344b3f;
+  --accent-foreground: #e2f4e6;
+  --border: #46564c;
+  --input: #66796b;
+  --ring: #a8d9bd;
+}
+
+.storefront-shell {
+  @apply mx-auto w-full max-w-[90rem] px-4 sm:px-8 lg:px-12;
+}
+
+.storefront-heading {
+  @apply font-serif text-2xl tracking-tight sm:text-3xl;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}

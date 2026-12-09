@@ -1,45 +1,73 @@
-import Link from 'next/link'
-import { ProductsHome } from '@/components/products/home-page'
-import { MoveRight } from 'lucide-react'
-import { Hero } from '@/components/hero'
-import { CTA } from '@/components/cta'
 import { Suspense } from 'react'
-import { HeroLoading } from '@/components/hero-loading'
-import { verifySession } from '@/auth/server/definitions'
+import Link from 'next/link'
+import {
+  ArrowUpRight,
+  Cable,
+  Laptop,
+  Shirt,
+  Smartphone,
+  Watch,
+} from 'lucide-react'
+import { Hero } from '@/components/hero'
+import { components } from '@/components/nav/utils/nav-components'
+import { ProductsHome } from '@/components/products/home-page'
+import { ProductsTilesSkeleton } from '@/components/products/tiles-skeleton'
 
 export const dynamic = 'force-dynamic'
 
-export default async function Home() {
-  let isAuthenticated = true
-  try {
-    await verifySession()
-  } catch (error) {
-    isAuthenticated = false
-  }
+const categoryIcons = [Laptop, Cable, Smartphone, Shirt, Watch]
 
+export default function Home() {
   return (
-    <div className="w-full mx-auto space-y-8 md:space-y-16">
-      {!isAuthenticated && (
-        <Suspense
-          fallback={
-            <HeroLoading>
-              <CTA />
-            </HeroLoading>
-          }
-        >
-          <Hero>
-            <CTA />
-          </Hero>
+    <main
+      id="main-content"
+      className="storefront-shell space-y-10 pb-16 pt-4 sm:space-y-14 sm:pt-7"
+    >
+      <Hero />
+      <section aria-labelledby="category-heading">
+        <h2 id="category-heading" className="storefront-heading mb-4">
+          Shop by category
+        </h2>
+        <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
+          {components.map(({ title, href }, index) => {
+            const Icon = categoryIcons[index]
+            return (
+              <li key={href}>
+                <Link
+                  href={href}
+                  className="group flex h-full min-h-16 items-center gap-2 rounded-xl border border-border bg-card px-3 py-2 text-sm font-bold hover:border-primary hover:text-primary sm:gap-3"
+                >
+                  <span className="grid size-8 shrink-0 place-items-center rounded-full bg-accent text-accent-foreground sm:size-10">
+                    <Icon size={18} aria-hidden="true" />
+                  </span>
+                  <span className="flex-1">{title}</span>
+                  <ArrowUpRight
+                    className="hidden shrink-0 sm:block"
+                    size={16}
+                    aria-hidden="true"
+                  />
+                </Link>
+              </li>
+            )
+          })}
+        </ul>
+      </section>
+      <section aria-labelledby="arrivals-heading">
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+          <h2 id="arrivals-heading" className="storefront-heading">
+            New arrivals
+          </h2>
+          <Link
+            href="/products"
+            className="inline-flex min-h-11 items-center gap-2 font-bold text-primary hover:underline"
+          >
+            View all products <ArrowUpRight size={16} aria-hidden="true" />
+          </Link>
+        </div>
+        <Suspense fallback={<ProductsTilesSkeleton />}>
+          <ProductsHome />
         </Suspense>
-      )}
-      <ProductsHome />
-      <Link
-        href="/products"
-        className="dark:text-blue-200 text-blue-700 block w-fit my-8 ml-[60%] sm:ml-[80%]"
-      >
-        See more
-        <MoveRight className="inline ml-2" />
-      </Link>
-    </div>
+      </section>
+    </main>
   )
 }

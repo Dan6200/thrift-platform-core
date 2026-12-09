@@ -6,7 +6,7 @@ import { Nav } from '@/components/nav'
 import { Toaster } from '@/components/ui/toaster'
 import './globals.css'
 import Providers from './providers'
-import { Lato } from 'next/font/google'
+import localFont from 'next/font/local'
 
 export const metadata = {
   title: 'Thrift e-commerce Platform',
@@ -14,7 +14,7 @@ export const metadata = {
     'Thrift is a modern e-commerce platform designed for seamless buying and selling of products. Discover a wide range of items or easily list your own for sale.',
 }
 
-const font = Lato({ weight: '400', subsets: ['latin'] })
+const font = localFont({ src: '../public/fonts/lato.woff2' })
 
 export default function RootLayout({
   children,
@@ -22,8 +22,8 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en">
-      <body className={font?.className}>
+    <html lang="en" suppressHydrationWarning>
+      <body className={`${font.className} bg-background text-foreground`}>
         <Providers>
           <Resizer>
             <Nav />
