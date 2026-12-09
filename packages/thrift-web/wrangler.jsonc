@@ -1,6 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "web",
+  "keep_names": false,
   "account_id": "533400ef2a46b6620967eb41f8837e6e",
   "main": ".open-next/worker.js",
   "compatibility_date": "2026-11-10",
