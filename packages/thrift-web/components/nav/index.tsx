@@ -13,7 +13,7 @@ import { userAtom } from '@/atoms'
 import { useCart } from '@/lib/cart/use-cart'
 import { signOutWrapper } from '@/app/auth'
 import Search from '@/components/search'
-import { ModeToggle } from '@/components/dark-mode-toggle'
+import { useTheme } from 'next-themes'
 import {
   Dialog,
   DialogContent,
@@ -25,6 +25,11 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuSeparator,
+  DropdownMenuSub,
+  DropdownMenuSubTrigger,
+  DropdownMenuSubContent,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
 import { components } from './utils/nav-components'
@@ -34,14 +39,15 @@ const control =
 
 export function Nav() {
   const [user, setUser] = useAtom(userAtom)
+  const { theme, setTheme } = useTheme()
   const { data: cart } = useCart()
   const total = cart?.total_items ?? 0
   const [searchOpen, setSearchOpen] = useState(false)
   const [showResults, setShowResults] = useState(false)
 
   function setSearchDialog(open: boolean) {
+    setShowResults(false)
     setSearchOpen(open)
-    if (!open) setShowResults(false)
   }
 
   return (
@@ -131,9 +137,24 @@ export function Nav() {
               </DropdownMenuItem>
             )}
             <DropdownMenuSeparator />
-            <div className="px-2 py-1">
-              <ModeToggle />
-            </div>
+            <DropdownMenuSub>
+              <DropdownMenuSubTrigger className="min-h-11">
+                Appearance
+              </DropdownMenuSubTrigger>
+              <DropdownMenuSubContent>
+                <DropdownMenuRadioGroup value={theme} onValueChange={setTheme}>
+                  <DropdownMenuRadioItem value="light">
+                    Light
+                  </DropdownMenuRadioItem>
+                  <DropdownMenuRadioItem value="dark">
+                    Dark
+                  </DropdownMenuRadioItem>
+                  <DropdownMenuRadioItem value="system">
+                    System
+                  </DropdownMenuRadioItem>
+                </DropdownMenuRadioGroup>
+              </DropdownMenuSubContent>
+            </DropdownMenuSub>
           </DropdownMenuContent>
         </DropdownMenu>
         <Link

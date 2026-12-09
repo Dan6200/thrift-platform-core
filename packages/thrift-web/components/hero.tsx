@@ -25,12 +25,20 @@ export function Hero() {
           Shop fashion, electronics, and everyday essentials from independent
           sellers.
         </p>
-        <Link
-          href="/products"
-          className="mt-8 inline-flex min-h-12 items-center gap-3 rounded-full bg-[#ffc18e] px-6 font-bold text-[#242419] hover:bg-[#ffd5ae]"
-        >
-          Shop all products <ArrowUpRight size={18} aria-hidden="true" />
-        </Link>
+        <div className="mt-8 flex flex-wrap items-center gap-3">
+          <Link
+            href="/products"
+            className="focus-visible:outline-[#ffd5a9] inline-flex min-h-12 items-center gap-3 rounded-full bg-[#ffc18e] px-6 font-bold text-[#242419] hover:bg-[#ffd5ae]"
+          >
+            Shop all products <ArrowUpRight size={18} aria-hidden="true" />
+          </Link>
+          <Link
+            href="/create-store"
+            className="focus-visible:outline-[#ffd5a9] inline-flex min-h-12 items-center rounded-full border border-[#a6b8a9] px-5 font-bold hover:bg-white/10"
+          >
+            Start selling
+          </Link>
+        </div>
       </div>
       <div className="relative min-h-56 sm:min-h-80 md:min-h-full">
         <Image
