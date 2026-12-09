@@ -35,3 +35,18 @@ test('public catalog filtering returns matching category rows and filtered count
   assert.equal(body.products.length, 1)
   assert.equal(body.products[0].category_name, 'Electronics')
 })
+
+test('the catalog and cart expose accessible page titles', async () => {
+  const web = process.env.SMOKE_WEB_URL
+  assert.ok(web, 'Set SMOKE_WEB_URL')
+  for (const [path, title] of [
+    ['/products', 'Shop all products'],
+    ['/shopping-cart', 'Shopping bag'],
+  ]) {
+    const response = await fetch(web + path, {
+      signal: AbortSignal.timeout(20000),
+    })
+    assert.equal(response.status, 200)
+    assert.match(await response.text(), new RegExp(`<h1[^>]*>${title}</h1>`))
+  }
+})

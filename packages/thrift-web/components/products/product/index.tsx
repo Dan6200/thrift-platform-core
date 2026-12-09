@@ -55,26 +55,26 @@ export function Product({ product }: { product: ProductType }) {
     : media[0]
 
   return (
-    <div className="container mx-auto p-4 sm:p-8 my-10 md:my-20 h-full">
-      <GoBackLink className="h-fit w-fit cursor-pointer text-base md:text-lg text-blue-700 dark:text-blue-200 my-4 sm:my-8 block">
+    <div className="storefront-shell py-6 sm:py-10">
+      <GoBackLink className="h-fit w-fit cursor-pointer text-base md:text-lg text-primary mb-5 inline-flex min-h-11 items-center hover:underline">
         <MoveLeft className="inline mr-4" />
         Go back
       </GoBackLink>
 
       {/* Main Product Card */}
-      <Card className="flex flex-col lg:flex-row gap-8 rounded-xl w-full overflow-clip">
+      <Card className="grid gap-0 rounded-2xl overflow-hidden md:grid-cols-2">
         {/* Left Side: Image */}
-        <CardContent className="w-fit p-0 bg-transparent">
+        <CardContent className="min-w-0 bg-muted p-0">
           <ProductImage
             imgData={displayImg}
-            className="object-contain h-full"
+            className="size-full aspect-square max-h-[38rem]"
             width={640}
             height={512}
           />
         </CardContent>
 
         {/* Right Side: Details */}
-        <CardContent className="w-full lg:w-1/2 p-6 sm:p-8">
+        <CardContent className="min-w-0 p-5 sm:p-8 lg:p-10">
           <ProductDetails
             product={product}
             selectedVariant={selectedVariant}
@@ -83,7 +83,7 @@ export function Product({ product }: { product: ProductType }) {
         </CardContent>
       </Card>
 
-      <div className="w-2/3 mx-auto">
+      <div className="mx-auto max-w-3xl">
         <Description description={product.description ?? []} />
 
         <Separator />

@@ -35,8 +35,8 @@ export async function CatalogSection({
     : ((kind === 'category' ? first?.category_name : first?.subcategory_name) ??
       slug)
   return (
-    <section className="container mx-auto p-4">
-      <h1 className="text-3xl font-bold my-6">{title}</h1>
+    <section className="storefront-shell space-y-6 py-8 sm:py-12">
+      <h1 className="storefront-heading">{title}</h1>
       <ProductsTiles productsToDisplay={data.products} />
       {data.total_count > limit && (
         <ServerPagination

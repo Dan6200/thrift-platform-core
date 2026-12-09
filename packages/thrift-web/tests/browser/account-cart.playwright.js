@@ -79,9 +79,7 @@ async function auditAccountCart(page) {
     )
       throw new Error('Session cookies lost their options')
     await row.getByRole('button', { name: 'Remove item' }).click()
-    await tab
-      .getByRole('heading', { name: 'No Items in the Cart yet' })
-      .waitFor()
+    await tab.getByRole('heading', { name: 'Your bag is empty' }).waitFor()
     return {
       writes,
       cookieScopes,

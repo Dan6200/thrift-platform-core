@@ -151,13 +151,16 @@ export default function CheckoutPage() {
   }
 
   return (
-    <div className="container mx-auto p-4 sm:p-8 max-w-5xl">
-      <h1 className="text-2xl sm:text-3xl font-bold mb-8">Checkout</h1>
+    <div className="storefront-shell max-w-6xl py-8 sm:py-12">
+      <h1 className="storefront-heading mb-7">Checkout</h1>
 
       <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
         {/* Delivery info form */}
-        <form onSubmit={handleSubmit} className="lg:col-span-3 space-y-4">
-          <h2 className="text-xl font-semibold">Delivery Information</h2>
+        <form
+          onSubmit={handleSubmit}
+          className="lg:col-span-3 space-y-4 rounded-2xl border border-border bg-card p-4 sm:p-6"
+        >
+          <h2 className="text-xl font-semibold">Delivery information</h2>
 
           <div className="space-y-2">
             <Label htmlFor="recipient_full_name">Recipient Full Name</Label>
@@ -254,7 +257,11 @@ export default function CheckoutPage() {
             />
           </div>
 
-          {error && <p className="text-destructive font-medium">{error}</p>}
+          {error && (
+            <p role="alert" className="text-destructive font-medium">
+              {error}
+            </p>
+          )}
 
           <Button
             type="submit"
@@ -271,7 +278,7 @@ export default function CheckoutPage() {
 
         {/* Order summary */}
         <div className="lg:col-span-2">
-          <h2 className="text-xl font-semibold mb-4">Order Summary</h2>
+          <h2 className="text-xl font-semibold mb-4">Order summary</h2>
           <Card>
             <CardContent className="p-4 space-y-3">
               {items.map((item) => (

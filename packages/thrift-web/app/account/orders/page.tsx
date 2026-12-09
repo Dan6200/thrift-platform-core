@@ -30,8 +30,10 @@ export default function OrdersPage() {
   }, [])
 
   return (
-    <div className="container mx-auto py-8 px-4">
-      <h1 className="text-3xl font-bold mb-6 border-b pb-4">My Orders</h1>
+    <div className="storefront-shell py-8 sm:py-12">
+      <h1 className="storefront-heading mb-6 border-b border-border pb-4">
+        My orders
+      </h1>
 
       {isLoading && (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

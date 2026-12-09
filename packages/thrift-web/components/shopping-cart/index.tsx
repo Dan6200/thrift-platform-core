@@ -1,11 +1,10 @@
 'use client'
+import Link from 'next/link'
 import { ProductImage } from '../products/image'
-import { Card, CardContent } from '../ui/card'
 import { Button } from '../ui/button'
-import { Minus, Plus, Trash2 } from 'lucide-react'
+import { Minus, Plus, ShoppingBag, Trash2 } from 'lucide-react'
 import { CartItem } from '@/lib/api/cart'
 import { formatNaira } from '@/lib/money'
-import { useRouter } from 'next/navigation'
 
 export function ShoppingCart({
   items,
@@ -22,117 +21,115 @@ export function ShoppingCart({
   onDecrease: (item: CartItem) => void
   onRemove: (item: CartItem) => void
 }) {
-  const router = useRouter()
+  if (!items.length) {
+    return (
+      <section className="grid justify-items-center gap-4 rounded-2xl border border-border bg-card px-5 py-14 text-center">
+        <ShoppingBag size={34} className="text-primary" aria-hidden="true" />
+        <h2 className="storefront-heading">Your bag is empty</h2>
+        <Button asChild className="min-h-11">
+          <Link href="/products">Browse products</Link>
+        </Button>
+      </section>
+    )
+  }
 
   return (
-    <div className="flex flex-col justify-between container p-4">
-      <h2 className="text-center p8 font-semibold text-2xl w-full my-8">
-        Items in Cart
-      </h2>
-      <div className="space-y-4">
-        {items.length ? (
-          items.map((item: CartItem) => (
-            <Card
-              key={item.item_id}
-              role="article"
+    <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_18rem]">
+      <ul className="space-y-3">
+        {items.map((item) => (
+          <li key={item.item_id}>
+            <article
               aria-label={item.product_title}
-              className="flex bg-transparent items-center w-full"
+              className="grid grid-cols-[4rem_minmax(0,1fr)] gap-3 rounded-xl border border-border bg-card p-3 sm:grid-cols-[5rem_minmax(0,1fr)] sm:gap-4 sm:p-4"
             >
-              <CardContent className="rounded-md w-full border-b border-border p-4 flex flex-col sm:flex-row items-center justify-between h-44 sm:h-24">
-                <ProductImage
-                  className="py-1 object-contain w-32 mx-auto rounded-sm bg-white max-h-24 sm:max-h-20 object-center border dark:border-none"
-                  src={item.image_url}
-                  alt={item.product_title}
-                  width={128}
-                  height={128}
-                />
-                <div className="w-full flex sm:px-8 justify-between gap-4">
-                  <div className="flex flex-col sm:flex-row sm:items-center gap-2">
-                    <p className="font-semibold break-words">
+              <ProductImage
+                className="aspect-square w-full rounded-lg bg-muted"
+                src={item.image_url}
+                alt=""
+                width={128}
+                height={128}
+              />
+              <div className="min-w-0 space-y-3">
+                <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                  <div className="min-w-0">
+                    <p className="font-bold break-words">
                       {item.product_title}
                     </p>
                     {item.sku && (
-                      <p className="text-xs text-muted-foreground">
+                      <p className="break-all text-xs text-muted-foreground">
                         {item.sku}
                       </p>
                     )}
                   </div>
-                  <div className="flex justify-between items-center">
-                    <div className="flex h-fit mr-2 items-center border border-border bg-transparent w-28 justify-between p-0 rounded-md overflow-clip">
-                      <Button
-                        aria-label="Decrease quantity"
-                        disabled={busy || item.quantity <= 1}
-                        onClick={() => {
-                          if (item.quantity > 1) onDecrease(item)
-                        }}
-                        variant={'outline'}
-                        className="p-2 border-r border-y-0 border-l-0 bg-transparent h-7 rounded-none m-0"
-                      >
-                        <Minus className="w-4" />
-                      </Button>
-                      <p
-                        role="status"
-                        aria-label="Quantity"
-                        className="mx-auto p-1"
-                      >
-                        {item.quantity}
-                      </p>
-                      <Button
-                        aria-label="Increase quantity"
-                        disabled={
-                          busy ||
-                          (item.quantity_available != null &&
-                            item.quantity >= item.quantity_available)
-                        }
-                        onClick={() => onIncrease(item)}
-                        variant={'outline'}
-                        className="p-2 border-l border-y-0 border-r-0 bg-transparent h-7 rounded-none m-0"
-                      >
-                        <Plus className="w-4" />
-                      </Button>
-                    </div>
-                    <Button
-                      variant="outline"
-                      className="bg-transparent"
-                      aria-label="Remove item"
-                      disabled={busy}
-                      onClick={() => onRemove(item)}
-                    >
-                      <Trash2 className="text-destructive" />
-                    </Button>
-                  </div>
-                  <p className="p-1">
+                  <p className="font-bold text-primary">
                     {formatNaira(item.price * item.quantity)}
                   </p>
                 </div>
-              </CardContent>
-            </Card>
-          ))
-        ) : (
-          <div className="w-full text-center">
-            <h2 className="p8 text-semibold text-lg w-full my-8">
-              No Items in the Cart yet
-            </h2>
-            <p>Click on the &apos;Add to cart button&apos; on the page</p>
-          </div>
-        )}
-      </div>
-      {!!items.length && (
-        <>
-          <div className="my-8 flex w-full items-center justify-between text-center text-lg">
-            <h2>Total:</h2>
-            <p className="text-xl font-bold text-green-700 dark:text-green-400">
-              {formatNaira(total)}
-            </p>
-          </div>
-          <Button
-            className="my-16 flex mx-auto font-semibold bg-green-600 w-full md:w-64 h-10 text-lg text-tertiary hover:bg-green-500"
-            onClick={() => router.push('/checkout')}
-          >
-            Checkout
-          </Button>
-        </>
-      )}
+                <div className="flex flex-wrap items-center gap-2">
+                  <div className="inline-flex items-center rounded-xl border border-border">
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      className="size-11"
+                      aria-label="Decrease quantity"
+                      disabled={busy || item.quantity <= 1}
+                      onClick={() => onDecrease(item)}
+                    >
+                      <Minus aria-hidden="true" />
+                    </Button>
+                    <span
+                      className="min-w-6 text-center"
+                      role="status"
+                      aria-label="Quantity"
+                    >
+                      {item.quantity}
+                    </span>
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      className="size-11"
+                      aria-label="Increase quantity"
+                      disabled={
+                        busy ||
+                        (item.quantity_available != null &&
+                          item.quantity >= item.quantity_available)
+                      }
+                      onClick={() => onIncrease(item)}
+                    >
+                      <Plus aria-hidden="true" />
+                    </Button>
+                  </div>
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    className="size-11 text-destructive"
+                    aria-label="Remove item"
+                    disabled={busy}
+                    onClick={() => onRemove(item)}
+                  >
+                    <Trash2 aria-hidden="true" />
+                  </Button>
+                </div>
+              </div>
+            </article>
+          </li>
+        ))}
+      </ul>
+      <section
+        aria-labelledby="bag-summary"
+        className="space-y-5 rounded-xl border border-border bg-card p-5"
+      >
+        <h2 id="bag-summary" className="font-serif text-xl">
+          Order summary
+        </h2>
+        <div className="flex justify-between gap-3 border-t border-border pt-4 font-bold">
+          <span>Total</span>
+          <span>{formatNaira(total)}</span>
+        </div>
+        <Button asChild className="min-h-12 w-full">
+          <Link href="/checkout">Checkout</Link>
+        </Button>
+      </section>
     </div>
   )
 }

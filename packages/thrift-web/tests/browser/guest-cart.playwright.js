@@ -39,9 +39,7 @@ async function auditGuestCart(page) {
       .filter({ hasText: '1' })
       .waitFor()
     await row.getByRole('button', { name: 'Remove item' }).click()
-    await tab
-      .getByRole('heading', { name: 'No Items in the Cart yet' })
-      .waitFor()
+    await tab.getByRole('heading', { name: 'Your bag is empty' }).waitFor()
     return 'Guest add/edit/remove and persistence work without authentication.'
   } finally {
     await context.close()

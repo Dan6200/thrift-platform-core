@@ -1,43 +1,48 @@
 import ServerPagination from './ServerPagination'
 import { ProductsTiles } from './tiles'
-import { Product } from '@/types/products'
 import getProducts from '@/app/products/get-products'
 import { Suspense } from 'react'
 import { ProductsTilesSkeleton } from './tiles-skeleton'
 
-export const Products = async ({
+type CatalogQuery = Promise<{ [key: string]: string[] | string | undefined }>
+
+async function ProductResults({
   searchParams,
 }: {
-  searchParams: Promise<{ [key: string]: string[] | string | undefined }>
-}) => {
-  const page = Number((await searchParams).page ?? '1')
-  const limit = Number((await searchParams).limit ?? '22')
-
-  let currentPage = page
-  let totalPages = 0
-  let products: Product[] | null = null
-  let totalCount
+  searchParams: CatalogQuery
+}) {
+  const query = await searchParams
+  const page = Number(query.page ?? 1)
+  const limit = Number(query.limit ?? 22)
 
   try {
-    ;({ products, total_count: totalCount } = await getProducts({
-      page,
-      limit,
-    }))
-    totalPages = Math.ceil(totalCount / limit) // Correctly calculate total pages
+    const { products, total_count } = await getProducts({ page, limit })
+    const totalPages = Math.ceil(total_count / limit)
+    return (
+      <>
+        <ProductsTiles productsToDisplay={products} />
+        {totalPages > 1 && (
+          <ServerPagination totalPages={totalPages} currentPage={page} />
+        )}
+      </>
+    )
   } catch (error) {
     console.error('Failed to fetch products:', error)
-    // In a server component, re-throwing the error will be caught by the nearest error.js boundary
-    throw error
+    return (
+      <p role="status" className="rounded-xl border bg-card p-6">
+        The catalog is temporarily unavailable. Try refreshing the page.
+      </p>
+    )
   }
+}
 
+export function Products({ searchParams }: { searchParams: CatalogQuery }) {
   return (
-    <div className="container mx-auto p-4">
+    <main className="storefront-shell space-y-6 py-8 sm:py-12">
+      <h1 className="storefront-heading">Shop all products</h1>
       <Suspense fallback={<ProductsTilesSkeleton />}>
-        {products && <ProductsTiles productsToDisplay={products} />}
+        <ProductResults searchParams={searchParams} />
       </Suspense>
-      {totalPages > 1 && (
-        <ServerPagination totalPages={totalPages} currentPage={currentPage} />
-      )}
-    </div>
+    </main>
   )
 }

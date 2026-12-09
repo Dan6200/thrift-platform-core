@@ -6,19 +6,19 @@ import { Separator } from '@/components/ui/separator'
 
 export function ProductSkeleton() {
   return (
-    <div className="container mx-auto p-4 sm:p-8 my-10 md:my-20 h-full">
+    <div className="storefront-shell py-6 sm:py-10">
       {/* Go Back Link Skeleton */}
-      <Skeleton className="h-7 w-32 my-4 sm:my-8" />
+      <Skeleton className="h-11 w-32 mb-5" />
 
       {/* Main Product Card Skeleton */}
-      <Card className="flex flex-col lg:flex-row gap-8 p-6 sm:p-8 rounded-xl w-full animate-pulse">
+      <Card className="grid gap-0 overflow-hidden rounded-2xl md:grid-cols-2 motion-safe:animate-pulse">
         {/* Left Side: Image Skeleton */}
-        <CardContent className="w-full lg:w-1/2 h-fit">
-          <Skeleton className="w-full h-96 md:h-[32rem] rounded-lg" />
+        <CardContent className="min-w-0 p-0">
+          <Skeleton className="aspect-square w-full max-h-[38rem] rounded-none" />
         </CardContent>
 
         {/* Right Side: Details Skeleton */}
-        <CardContent className="w-full lg:w-1/2 p-0 flex flex-col justify-center">
+        <CardContent className="p-5 sm:p-8 lg:p-10 flex flex-col justify-center">
           <Skeleton className="h-10 w-3/4 mb-6" /> {/* Title */}
           <Skeleton className="h-8 w-1/4 mb-4" /> {/* Price */}
           <Skeleton className="h-6 w-1/3 mb-6" /> {/* Items left */}

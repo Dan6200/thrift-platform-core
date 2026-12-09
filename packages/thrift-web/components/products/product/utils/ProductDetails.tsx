@@ -75,9 +75,9 @@ export function ProductDetails({
 
   return (
     <div className="flex flex-col w-full h-full justify-center">
-      <h2 className="text-2xl lg:text-3xl mb-6 text-left font-bold break-words">
+      <h1 className="storefront-heading mb-5 break-words">
         {product.title.replace(/\u00A0/, ' ')}
-      </h2>
+      </h1>
       <Price kobo={price} />
       {selectedVariant && (
         <p className="text-sm text-muted-foreground mb-1">
