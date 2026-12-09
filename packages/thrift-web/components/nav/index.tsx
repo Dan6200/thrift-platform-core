@@ -4,6 +4,8 @@ import Link from 'next/link'
 import { useAtom } from 'jotai'
 import {
   Menu,
+  Moon,
+  Sun,
   Search as SearchIcon,
   ShoppingBag,
   UserRound,
@@ -25,9 +27,6 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuSeparator,
-  DropdownMenuSub,
-  DropdownMenuSubTrigger,
-  DropdownMenuSubContent,
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem,
   DropdownMenuTrigger,
@@ -35,7 +34,7 @@ import {
 import { components } from './utils/nav-components'
 
 const control =
-  'inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-full px-2 text-sm font-bold hover:bg-accent sm:px-3'
+  'inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-md px-1 text-sm font-bold hover:bg-accent sm:px-3'
 
 export function Nav() {
   const [user, setUser] = useAtom(userAtom)
@@ -54,7 +53,7 @@ export function Nav() {
     <header className="border-b border-border bg-card">
       <nav
         aria-label="Main navigation"
-        className="storefront-shell flex min-h-18 flex-wrap items-center justify-between gap-x-2 gap-y-1 py-2"
+        className="storefront-shell flex min-h-18 flex-wrap items-center justify-between gap-y-1 px-2.5 py-2 sm:gap-x-2"
       >
         <Link
           href="/"
@@ -62,7 +61,7 @@ export function Nav() {
         >
           thrift.
         </Link>
-        <Link href="/products" className={control}>
+        <Link href="/products" className={`${control} hidden sm:inline-flex`}>
           Shop
         </Link>
         <DropdownMenu>
@@ -71,6 +70,12 @@ export function Nav() {
             <span className="hidden md:inline">Categories</span>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
+            <DropdownMenuItem asChild>
+              <Link href="/products" className="min-h-11">
+                Shop all products
+              </Link>
+            </DropdownMenuItem>
+            <DropdownMenuSeparator />
             {components.map(({ href, title }) => (
               <DropdownMenuItem key={href} asChild>
                 <Link href={href} className="min-h-11">
@@ -136,25 +141,25 @@ export function Nav() {
                 Sign out
               </DropdownMenuItem>
             )}
-            <DropdownMenuSeparator />
-            <DropdownMenuSub>
-              <DropdownMenuSubTrigger className="min-h-11">
-                Appearance
-              </DropdownMenuSubTrigger>
-              <DropdownMenuSubContent>
-                <DropdownMenuRadioGroup value={theme} onValueChange={setTheme}>
-                  <DropdownMenuRadioItem value="light">
-                    Light
-                  </DropdownMenuRadioItem>
-                  <DropdownMenuRadioItem value="dark">
-                    Dark
-                  </DropdownMenuRadioItem>
-                  <DropdownMenuRadioItem value="system">
-                    System
-                  </DropdownMenuRadioItem>
-                </DropdownMenuRadioGroup>
-              </DropdownMenuSubContent>
-            </DropdownMenuSub>
+          </DropdownMenuContent>
+        </DropdownMenu>
+        <DropdownMenu>
+          <DropdownMenuTrigger className={control} aria-label="Appearance">
+            <Sun size={18} className="hidden dark:block" aria-hidden="true" />
+            <Moon size={18} className="dark:hidden" aria-hidden="true" />
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end" className="min-w-36">
+            <DropdownMenuRadioGroup value={theme} onValueChange={setTheme}>
+              <DropdownMenuRadioItem className="min-h-11" value="light">
+                Light
+              </DropdownMenuRadioItem>
+              <DropdownMenuRadioItem className="min-h-11" value="dark">
+                Dark
+              </DropdownMenuRadioItem>
+              <DropdownMenuRadioItem className="min-h-11" value="system">
+                System
+              </DropdownMenuRadioItem>
+            </DropdownMenuRadioGroup>
           </DropdownMenuContent>
         </DropdownMenu>
         <Link
@@ -166,7 +171,7 @@ export function Nav() {
           <span className="hidden sm:inline">Bag</span>
           <span
             aria-hidden="true"
-            className="min-w-5 rounded-full bg-accent px-1 text-center text-xs leading-5 text-accent-foreground"
+            className="min-w-3 text-center text-xs tabular-nums text-muted-foreground"
           >
             {total}
           </span>
