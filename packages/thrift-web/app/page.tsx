@@ -6,7 +6,7 @@ import {
   Laptop,
   Shirt,
   Smartphone,
-  Watch,
+  ShoppingBag,
 } from 'lucide-react'
 import { Hero } from '@/components/hero'
 import { components } from '@/components/nav/utils/nav-components'
@@ -15,7 +15,7 @@ import { ProductsTilesSkeleton } from '@/components/products/tiles-skeleton'
 
 export const dynamic = 'force-dynamic'
 
-const categoryIcons = [Laptop, Cable, Smartphone, Shirt, Watch]
+const categoryIcons = [Laptop, Cable, Smartphone, Shirt, ShoppingBag]
 
 export default function Home() {
   return (
@@ -28,16 +28,16 @@ export default function Home() {
         <h2 id="category-heading" className="storefront-heading mb-4">
           Shop by category
         </h2>
-        <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
+        <ul className="grid grid-cols-2 gap-x-4 sm:grid-cols-3 lg:grid-cols-5">
           {components.map(({ title, href }, index) => {
             const Icon = categoryIcons[index]
             return (
               <li key={href}>
                 <Link
                   href={href}
-                  className="group flex h-full min-h-16 items-center gap-2 rounded-xl border border-border bg-card px-3 py-2 text-sm font-bold hover:border-primary hover:text-primary sm:gap-3"
+                  className="group flex h-full min-h-16 items-center gap-2 border-b border-border px-1 py-2 text-sm font-bold hover:border-primary hover:text-primary sm:gap-3"
                 >
-                  <span className="grid size-8 shrink-0 place-items-center rounded-full bg-accent text-accent-foreground sm:size-10">
+                  <span className="grid size-8 shrink-0 place-items-center text-primary">
                     <Icon size={18} aria-hidden="true" />
                   </span>
                   <span className="flex-1">{title}</span>

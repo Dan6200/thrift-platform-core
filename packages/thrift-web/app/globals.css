@@ -38,7 +38,7 @@
   --sidebar-border: hsl(220 13.0435% 90.9804%);
   --sidebar-ring: hsl(217.2193 91.2195% 59.8039%);
   --font-sans: Inter, sans-serif;
-  --font-serif: Source Serif 4, serif;
+  --font-serif: 'Montagu Slab', Georgia, serif;
   --font-mono: JetBrains Mono, monospace;
   --radius: 0.95rem;
   --shadow-x: 0;
@@ -97,7 +97,7 @@
   --sidebar-border: hsl(240 3.7037% 15.8824%);
   --sidebar-ring: hsl(217.2193 91.2195% 59.8039%);
   --font-sans: Inter, sans-serif;
-  --font-serif: Source Serif 4, serif;
+  --font-serif: 'Montagu Slab', Georgia, serif;
   --font-mono: JetBrains Mono, monospace;
   --radius: 0.95rem;
   --shadow-x: 0;
@@ -312,19 +312,18 @@ body {
   --border: #dddace;
   --input: #cbc8ba;
   --ring: #225447;
-  --font-serif: 'Montagu Slab', Georgia, serif;
 }
 
 .dark {
-  --background: #16201c;
+  --background: #141815;
   --foreground: #f4f2e8;
-  --card: #202d27;
-  --popover: #202d27;
+  --card: #1d241f;
+  --popover: #242d26;
   --primary: #a8d9bd;
   --primary-foreground: #14271e;
-  --muted: #293831;
+  --muted: #28312a;
   --muted-foreground: #b8c6ba;
-  --accent: #344b3f;
+  --accent: #303e34;
   --accent-foreground: #e2f4e6;
   --border: #46564c;
   --input: #66796b;
