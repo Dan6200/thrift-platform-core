@@ -136,10 +136,9 @@ GitHub Actions workflows live in `.github/workflows/`:
   `thrift-api`, runs the unit coverage gate (lines 65 / functions 70 / branches
   75 / statements 65), starts the QStash dev server and the API on `:1027`, then
   runs `pnpm test:ci` (full suite, one retry). Node 22, pnpm 10.
-- **`deploy-api-to-prod.yml`** — deploys `thrift-api` to Vercel production when
-  "Thrift-api Testing" succeeds (or on manual dispatch).
-- **`deploy-web-to-prod.yml`** — deploys `thrift-web` to Vercel on pushes to
-  `main`.
+- **`deploy-api-to-cloudflare.yml`** deploys the [API Worker](https://api.thrift-commerce.workers.dev) after successful tests on `main` or by manual dispatch.
+- **`deploy-web-to-cloudflare.yml`** deploys the [storefront Worker](https://web.thrift-commerce.workers.dev) after a successful API deployment on `main` or by manual dispatch. Set the repository variable `NEXT_PUBLIC_SERVER` to `https://api.thrift-commerce.workers.dev`.
+- Automatic production deploys require `CLOUDFLARE_DEPLOY_ENABLED=true`.
 - **`db-backup.yaml`** / **`db-keepalive.yaml`** — nightly Supabase backup and a
   periodic keep-alive ping.
 

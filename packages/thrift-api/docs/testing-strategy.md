@@ -341,13 +341,13 @@ CI runs **Node 22**. Integration tests use the local Supabase instance; Cloudina
 and Paystack are the real services (repository secrets), while QStash is the
 local dev server (`QSTASH_URL=http://localhost:8080`, `APP_URL=http://localhost:1027`).
 
-### `deploy-api-to-prod.yml`
+### `deploy-api-to-cloudflare.yml`
 
 Runs when "Thrift-api Testing" completes successfully (or via manual dispatch)
-and deploys `packages/thrift-api` to Vercel production.
+and deploys `packages/thrift-api` to the [Cloudflare API Worker](https://api.thrift-commerce.workers.dev). Automatic deployment on `main` requires `CLOUDFLARE_DEPLOY_ENABLED=true`.
 
 ### Other workflows
 
-- `deploy-web-to-prod.yml` — deploys `packages/thrift-web` to Vercel on pushes to `main`.
+- `deploy-web-to-cloudflare.yml` deploys the [storefront Worker](https://web.thrift-commerce.workers.dev) following a successful API deployment on `main` when automatic deployment is enabled, or by manual dispatch.
 - `db-backup.yaml` — Supabase backup (push/PR to `main`/`dev`, manual, and nightly).
 - `db-keepalive.yaml` — pings the Supabase REST API every 3 days.

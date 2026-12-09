@@ -3,8 +3,8 @@
 Backend for **Thrift** — an online e-commerce, resale, and social marketplace for
 new, used, and antique items.
 
-- [Website](https://thrift-web-client.vercel.app)
-- [API docs](https://thrift-api-lac.vercel.app/api-docs/)
+- [Website](https://web.thrift-commerce.workers.dev)
+- [API docs](https://api.thrift-commerce.workers.dev/api-docs/)
 
 ## Stack
 

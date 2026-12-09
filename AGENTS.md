@@ -1,5 +1,11 @@
 # Rules You Should Follow In This Project
 
+## Production deployment
+
+- Cloudflare Workers serves the storefront at [web.thrift-commerce.workers.dev](https://web.thrift-commerce.workers.dev) and the API at [api.thrift-commerce.workers.dev](https://api.thrift-commerce.workers.dev).
+- For production web builds, set `NEXT_PUBLIC_SERVER=https://api.thrift-commerce.workers.dev`. Check ignored environment files for stale values when verifying Cloudflare. Use the local API configuration for local development.
+- Use `deploy-api-to-cloudflare.yml` and `deploy-web-to-cloudflare.yml` for production deployments. Set `SMOKE_API_URL` and `SMOKE_WEB_URL` to the Cloudflare origins when verifying deployed builds.
+
 - Be sure to commit before any change
 
 ## Additional Rules For You the Agent
