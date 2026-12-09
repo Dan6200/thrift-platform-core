@@ -4,7 +4,7 @@ Backend for **Thrift** — an online e-commerce, resale, and social marketplace 
 new, used, and antique items.
 
 - [Website](https://web.thrift-commerce.workers.dev)
-- [API docs](https://api.thrift-commerce.workers.dev/api-docs/)
+- [API docs](https://api.thrift-commerce.workers.dev/api)
 
 ## Stack
 
