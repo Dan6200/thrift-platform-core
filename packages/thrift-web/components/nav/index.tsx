@@ -53,11 +53,11 @@ export function Nav() {
     <header className="border-b border-border bg-card">
       <nav
         aria-label="Main navigation"
-        className="storefront-shell flex min-h-18 flex-wrap items-center justify-between gap-y-1 px-2.5 py-2 sm:gap-x-2"
+        className="storefront-nav storefront-shell flex min-h-16 sm:min-h-20 flex-wrap items-center justify-between gap-y-1 px-2.5 py-2 sm:gap-x-2"
       >
         <Link
           href="/"
-          className="mr-auto font-serif text-3xl font-bold leading-none tracking-[-0.07em] text-primary"
+          className="mr-auto sm:mr-4 font-serif text-3xl font-bold leading-none tracking-[-0.07em] text-primary"
         >
           thrift.
         </Link>
@@ -89,18 +89,20 @@ export function Nav() {
           <DialogTrigger asChild>
             <button
               type="button"
-              className={control}
+              className={`${control} sm:ml-auto sm:w-[clamp(7rem,16vw,17rem)] sm:justify-start sm:rounded-full sm:bg-muted sm:font-normal`}
               aria-label="Search products"
             >
               <SearchIcon size={18} aria-hidden="true" />
-              <span className="hidden sm:inline">Search</span>
+              <span className="hidden sm:inline">Search products</span>
             </button>
           </DialogTrigger>
           <DialogContent
-            className="top-[10svh] max-h-[80svh] translate-y-0 overflow-y-auto bg-card"
+            className="top-3 max-h-[calc(100dvh-1.5rem)] w-[calc(100%-1.5rem)] max-w-xl translate-y-0 overflow-y-auto overscroll-contain rounded-2xl bg-card p-4 sm:top-[8svh] sm:max-h-[84dvh] sm:p-6 [&>button]:grid [&>button]:size-11 [&>button]:place-items-center [&>button]:top-1.5 [&>button]:right-2"
             aria-describedby={undefined}
           >
-            <DialogTitle>Search products</DialogTitle>
+            <DialogTitle className="pr-12 font-serif text-xl">
+              Search products
+            </DialogTitle>
             <Search
               className="w-full"
               show={showResults}

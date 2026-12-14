@@ -10,7 +10,7 @@ import {
   useInstantSearch,
 } from 'react-instantsearch'
 import { instantMeiliSearch } from '@meilisearch/instant-meilisearch'
-import { SearchIcon, X } from 'lucide-react'
+import { SearchIcon } from 'lucide-react'
 import { useAtomValue } from 'jotai'
 import { isSmallScreenAtom } from '@/atoms'
 
@@ -51,45 +51,35 @@ const Search = forwardRef<HTMLDivElement, SearchProps>(
             }
           }}
         >
-          <span className="flex min-h-11 w-full items-center rounded-md border border-input bg-background/75 backdrop-blur-xl px-3 text-sm text-foreground shadow-sm focus-within:ring-2 focus-within:ring-foreground">
+          <span className="flex min-h-11 w-full items-center rounded-md border border-input bg-background/75 backdrop-blur-xl px-3 text-sm text-foreground shadow-sm focus-within:border-primary">
             <SearchBox
               onFocus={() => setShow(true)}
               placeholder="Search products"
               submitIconComponent={SearchIcon as any}
               searchAsYouType
-              resetIconComponent={X as any}
+              translations={{ resetButtonTitle: 'Clear search' }}
+              resetIconComponent={() => <span aria-hidden="true">Clear</span>}
               classNames={{
                 root: 'w-full',
                 submit:
                   'text-foreground min-h-11 min-w-6 order-1 focus-visible:outline-2 focus-visible:outline-foreground',
                 reset:
-                  'order-3 min-h-11 min-w-6 focus-visible:outline-2 focus-visible:outline-foreground',
+                  'order-3 min-h-11 min-w-11 text-sm font-bold text-primary focus-visible:outline-2 focus-visible:outline-foreground',
                 form: 'w-full flex items-center justify-between',
                 loadingIcon: 'hidden',
                 input:
-                  'min-w-0 h-11 px-2 py-1 order-2 w-full bg-inherit text-foreground placeholder:text-foreground/70 focus-visible:outline-none',
+                  '[&::-webkit-search-cancel-button]:appearance-none min-w-0 h-11 px-2 py-1 order-2 w-full bg-inherit text-foreground placeholder:text-foreground/70 focus-visible:outline-none',
               }}
             />
           </span>
           <div
-            className={`px-4 pb-4 pt-16 border border-border z-20 rounded-md relative mt-3 w-full max-h-[65svh] min-h-28 bg-popover/80 backdrop-blur-xl text-popover-foreground overflow-y-auto ${show ? '' : ' hidden'}`}
+            className={`mt-3 w-full min-w-0 border-t border-border pt-2 text-popover-foreground ${show ? '' : ' hidden'}`}
           >
             <CustomHits
               isSmallScreen={isSmallScreen}
               setShow={setShow}
               setShowSearchBox={setShowSearchBox}
             />
-            <button
-              type="button"
-              aria-label="Close search results"
-              className="absolute right-2 top-2 flex h-11 w-11 items-center justify-center rounded-md hover:bg-accent/75 focus-visible:outline-2 focus-visible:outline-foreground"
-              onClick={() => {
-                setShow(false)
-                setShowSearchBox?.(false)
-              }}
-            >
-              <X aria-hidden="true" />
-            </button>
           </div>
         </div>
       </InstantSearch>
