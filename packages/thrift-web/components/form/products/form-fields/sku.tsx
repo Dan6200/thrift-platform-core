@@ -14,7 +14,7 @@ export const Sku = ({ form }: { form: UseFormReturn<ProductFormType> }) => (
     control={form.control as any}
     name="sku"
     render={({ field }) => (
-      <FormItem className="md:w-[45%]">
+      <FormItem className="min-w-0">
         <FormLabel>SKU</FormLabel>
         <FormControl>
           <Input

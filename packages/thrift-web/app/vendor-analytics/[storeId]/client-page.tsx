@@ -219,13 +219,13 @@ export default function AnalyticsClient({
   }
 
   return (
-    <div className="flex h-screen bg-background">
+    <div className="flex min-h-[75svh] flex-col bg-background lg:flex-row">
       <AnalyticsNav
         activeSection={activeSection}
         onSectionChange={setActiveSection}
       />
-      <div className="flex-1 flex flex-col overflow-hidden lg:ml-0">
-        <main className="flex-1 overflow-y-auto p-4 lg:p-6">
+      <div className="min-w-0 flex-1">
+        <main className="p-3 sm:p-6">
           <div className="max-w-7xl mx-auto space-y-6">
             <AnalyticsFilters
               dateRange={dateRange}

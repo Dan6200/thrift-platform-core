@@ -18,20 +18,20 @@ export const Subcategory = ({
   form: UseFormReturn<ProductFormType>
 }) => (
   <FormField
-      control={form.control as any}
+    control={form.control as any}
     name="subcategory_id"
     render={({ field }) => (
-      <FormItem className="md:w-[45%]">
+      <FormItem className="min-w-0">
         <FormLabel>Subcategory</FormLabel>
         <FormControl>
           <Input
-              type="number"
-              onChange={(event) => field.onChange(+event.target.value)}
-              onBlur={field.onBlur}
-              name={field.name}
-              value={field.value}
-              placeholder="Product's subcategory ID"
-            />
+            type="number"
+            onChange={(event) => field.onChange(+event.target.value)}
+            onBlur={field.onBlur}
+            name={field.name}
+            value={field.value}
+            placeholder="Product's subcategory ID"
+          />
         </FormControl>
         <FormMessage />
       </FormItem>

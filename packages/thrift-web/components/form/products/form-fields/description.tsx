@@ -19,7 +19,7 @@ export const Description = ({
       control={form.control}
       name="description"
       render={({ field }) => (
-        <FormItem>
+        <FormItem className="sm:col-span-2">
           <FormLabel className="block">Description</FormLabel>
           <FormControl>
             <Textarea

@@ -31,8 +31,8 @@ export function StoreForm() {
   )
 
   return (
-    <div className="flex flex-col gap-6 w-5/6 sm:w-2/3">
-      <Card className="overflow-hidden p-0 glass-effect">
+    <div className="flex flex-col gap-6 w-full max-w-5xl">
+      <Card className="overflow-hidden rounded-2xl p-0">
         <CardContent className="grid p-0 md:grid-cols-2">
           <div className="p-6 md:p-8">
             <Form {...form}>

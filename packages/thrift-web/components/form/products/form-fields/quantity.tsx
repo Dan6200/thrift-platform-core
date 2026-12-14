@@ -18,20 +18,20 @@ export const Quantity = ({
   form: UseFormReturn<ProductFormType>
 }) => (
   <FormField
-      control={form.control as any}
+    control={form.control as any}
     name="quantity_available"
     render={({ field }) => (
-      <FormItem className="md:w-[45%]">
+      <FormItem className="min-w-0">
         <FormLabel>Quantity Available</FormLabel>
         <FormControl>
           <Input
-              type="number"
-              onChange={(event) => field.onChange(+event.target.value)}
-              onBlur={field.onBlur}
-              name={field.name}
-              value={field.value}
-              placeholder="Available quantity"
-            />
+            type="number"
+            onChange={(event) => field.onChange(+event.target.value)}
+            onBlur={field.onBlur}
+            name={field.name}
+            value={field.value}
+            placeholder="Available quantity"
+          />
         </FormControl>
         <FormMessage />
       </FormItem>

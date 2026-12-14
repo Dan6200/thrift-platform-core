@@ -18,7 +18,7 @@ export const BasePrice = ({
     control={form.control as any}
     name="base_price"
     render={({ field }) => (
-      <FormItem className="md:w-[45%]">
+      <FormItem className="min-w-0">
         <FormLabel>Base Price (kobo)</FormLabel>
         <FormControl>
           <Input

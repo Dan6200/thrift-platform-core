@@ -31,7 +31,10 @@ export function ProductsForm() {
   return (
     <Fragment>
       <Form {...form}>
-        <form className="flex flex-col w-full" onSubmit={handleSubmit(submit)}>
+        <form
+          className="grid w-full gap-5 rounded-2xl border border-border bg-card p-4 sm:grid-cols-2 sm:p-8"
+          onSubmit={handleSubmit(submit)}
+        >
           <Title form={form} />
           <Description form={form} />
           <BasePrice form={form} />
@@ -39,7 +42,7 @@ export function ProductsForm() {
           <Category form={form} />
           <Subcategory form={form} />
           <Quantity form={form} />
-          <Button className="w-fit mx-auto mt-4 mb-8" type="submit">
+          <Button className="min-h-11 sm:col-span-2" type="submit">
             List Product
           </Button>
         </form>

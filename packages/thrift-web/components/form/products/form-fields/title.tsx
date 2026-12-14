@@ -12,25 +12,21 @@ import {
 } from '../../../ui/form'
 import { ProductFormType } from '../types'
 
-export const Title = ({
-  form,
-}: {
-  form: UseFormReturn<ProductFormType>
-}) => (
+export const Title = ({ form }: { form: UseFormReturn<ProductFormType> }) => (
   <FormField
-      control={form.control as any}
+    control={form.control as any}
     name="title"
     render={({ field }) => (
-      <FormItem className="md:w-[45%]">
+      <FormItem className="min-w-0">
         <FormLabel>Product Title</FormLabel>
         <FormControl>
           <Input
-              onChange={field.onChange}
-              onBlur={field.onBlur}
-              name={field.name}
-              value={field.value}
-              placeholder="Product's title"
-            />
+            onChange={field.onChange}
+            onBlur={field.onBlur}
+            name={field.name}
+            value={field.value}
+            placeholder="Product's title"
+          />
         </FormControl>
         <FormMessage />
       </FormItem>

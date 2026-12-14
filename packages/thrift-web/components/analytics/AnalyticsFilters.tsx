@@ -83,8 +83,8 @@ export function AnalyticsFilters({
   return (
     <Card>
       <CardContent className="pt-6">
-        <div className="flex flex-col lg:flex-row gap-4 items-start lg:items-center">
-          <div className="flex flex-col lg:flex-row gap-2">
+        <div className="flex flex-wrap items-end gap-4">
+          <div className="flex min-w-0 max-w-full flex-wrap items-center gap-2">
             <span className="text-sm font-medium text-muted-foreground lg:self-center">
               Filter by:
             </span>
@@ -94,7 +94,7 @@ export function AnalyticsFilters({
                 <Button
                   variant="outline"
                   className={cn(
-                    'w-[280px] justify-start text-left font-normal',
+                    'w-full sm:w-[280px] justify-start text-left font-normal',
                     !dateRange && 'text-muted-foreground',
                   )}
                 >
@@ -145,9 +145,9 @@ export function AnalyticsFilters({
             </Popover>
           </div>
 
-          <div className="flex gap-2">
+          <div className="flex min-w-0 max-w-full flex-wrap gap-2">
             <Select value={selectedCategory} onValueChange={onCategoryChange}>
-              <SelectTrigger className="w-[150px]">
+              <SelectTrigger className="w-full sm:w-[150px]">
                 <SelectValue placeholder="Category" />
               </SelectTrigger>
               <SelectContent>
@@ -160,7 +160,7 @@ export function AnalyticsFilters({
             </Select>
 
             <Select value={selectedChannel} onValueChange={onChannelChange}>
-              <SelectTrigger className="w-[150px]">
+              <SelectTrigger className="w-full sm:w-[150px]">
                 <SelectValue placeholder="Channel" />
               </SelectTrigger>
               <SelectContent>

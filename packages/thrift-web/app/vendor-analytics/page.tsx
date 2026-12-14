@@ -13,13 +13,11 @@ const Index = () => {
   return (
     <div className="min-h-screen bg-background">
       {/* Hero Section */}
-      <div className="container mx-auto px-4 py-16">
-        <div className="text-center mb-16">
+      <div className="storefront-shell py-8 sm:py-14">
+        <div className="text-center mb-8 sm:mb-12">
           <div className="flex items-center justify-center mb-6">
             <Store className="h-12 w-12 text-primary mr-3" />
-            <h1 className="text-4xl lg:text-6xl font-bold bg-gradient-to-r from-primary to-hero-secondary bg-clip-text text-transparent">
-              E-Commerce Analytics
-            </h1>
+            <h1 className="storefront-heading">E-Commerce Analytics</h1>
           </div>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto mb-8">
             Comprehensive dashboard for multitenant e-commerce platforms.
@@ -35,7 +33,7 @@ const Index = () => {
         </div>
 
         {/* Features Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-6xl mx-auto">
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center">

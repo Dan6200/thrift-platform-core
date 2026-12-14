@@ -14,9 +14,9 @@ export default async function CheckoutSuccessPage({
     .filter(Boolean)
 
   return (
-    <div className="container mx-auto p-8 max-w-xl text-center">
+    <div className="storefront-shell mx-auto max-w-xl py-8 text-center sm:py-14">
       <CheckCircle2 className="w-16 h-16 text-green-600 mx-auto mb-4" />
-      <h1 className="text-2xl sm:text-3xl font-bold mb-4">Payment Received</h1>
+      <h1 className="storefront-heading mb-4">Payment Received</h1>
       <p className="text-muted-foreground mb-2">
         Thank you for your order. Your payment is being processed and your order
         will be confirmed shortly.
@@ -24,16 +24,16 @@ export default async function CheckoutSuccessPage({
       {orderIds.length > 0 && (
         <p className="text-sm text-muted-foreground mb-6">
           Order{orderIds.length > 1 ? 's' : ''}:{' '}
-          <span className="font-medium">{orderIds.join(', ')}</span>
+          <span className="break-all font-medium">{orderIds.join(', ')}</span>
         </p>
       )}
       <div className="flex flex-col sm:flex-row gap-4 justify-center">
-        <Link href="/account/orders">
-          <Button variant="outline">View My Orders</Button>
-        </Link>
-        <Link href="/products">
-          <Button>Continue Shopping</Button>
-        </Link>
+        <Button asChild variant="outline">
+          <Link href="/account/orders">View my orders</Link>
+        </Button>
+        <Button asChild>
+          <Link href="/products">Continue shopping</Link>
+        </Button>
       </div>
     </div>
   )

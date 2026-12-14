@@ -13,8 +13,8 @@ export default function NotFound() {
     return () => t
   }, [router])
   return (
-    <main className="flex items-center gap-5 md:gap-10 flex-col container sm:w-4/5 py-48 px-8 md:px-32">
-      <h1 className="text-5xl font-semibold mb-8 mx-auto text-center">
+    <main className="storefront-shell flex max-w-2xl flex-col items-center gap-6 py-10 sm:py-16">
+      <h1 className="storefront-heading text-center">
         404: Uh oh page not found
       </h1>
       <section className="">

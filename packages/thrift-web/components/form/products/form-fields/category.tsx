@@ -18,20 +18,20 @@ export const Category = ({
   form: UseFormReturn<ProductFormType>
 }) => (
   <FormField
-      control={form.control as any}
+    control={form.control as any}
     name="category_id"
     render={({ field }) => (
-      <FormItem className="md:w-[45%]">
+      <FormItem className="min-w-0">
         <FormLabel>Category</FormLabel>
         <FormControl>
           <Input
-              type="number"
-              onChange={(event) => field.onChange(+event.target.value)}
-              onBlur={field.onBlur}
-              name={field.name}
-              value={field.value}
-              placeholder="Product's category ID"
-            />
+            type="number"
+            onChange={(event) => field.onChange(+event.target.value)}
+            onBlur={field.onBlur}
+            name={field.name}
+            value={field.value}
+            placeholder="Product's category ID"
+          />
         </FormControl>
         <FormMessage />
       </FormItem>
