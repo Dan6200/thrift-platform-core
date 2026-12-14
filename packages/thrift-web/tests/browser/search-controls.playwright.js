@@ -18,6 +18,11 @@ async function auditSearchControls(
   if ((await dialog.getByRole('button', { name: /close/i }).count()) !== 1) {
     throw new Error('Expected one close button in the search dialog')
   }
+  const close = dialog.getByRole('button', { name: 'Close', exact: true })
+  const icon = await close.locator('svg').boundingBox()
+  if (!icon || icon.width < 24 || icon.height < 24) {
+    throw new Error('Expected the large dialog close icon')
+  }
   await page.keyboard.press('Escape')
   await dialog.waitFor({ state: 'hidden' })
   if (!(await trigger.evaluate((el) => el === document.activeElement))) {

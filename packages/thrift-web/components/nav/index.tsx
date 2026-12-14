@@ -97,7 +97,7 @@ export function Nav() {
             </button>
           </DialogTrigger>
           <DialogContent
-            className="top-3 max-h-[calc(100dvh-1.5rem)] w-[calc(100%-1.5rem)] max-w-xl translate-y-0 overflow-y-auto overscroll-contain rounded-2xl bg-card p-4 sm:top-[8svh] sm:max-h-[84dvh] sm:p-6 [&>button]:grid [&>button]:size-11 [&>button]:place-items-center [&>button]:top-1.5 [&>button]:right-2"
+            className="top-3 max-h-[calc(100dvh-1.5rem)] w-[calc(100%-1.5rem)] max-w-xl translate-y-0 overflow-y-auto overscroll-contain rounded-2xl bg-card p-4 sm:top-[8svh] sm:max-h-[84dvh] sm:p-6 [&>button]:grid [&>button]:size-11 [&>button]:place-items-center [&>button]:top-1.5 [&>button]:right-2 [&>button>svg]:size-6"
             aria-describedby={undefined}
           >
             <DialogTitle className="pr-12 font-serif text-xl">
