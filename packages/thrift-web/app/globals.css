@@ -358,3 +358,13 @@ body {
     outline: 2px solid Highlight;
   }
 }
+
+/* The enclosing search field supplies the focus indicator for its input. */
+.ais-SearchBox-input:focus-visible {
+  outline: none;
+}
+@media (forced-colors: active) {
+  .ais-SearchBox:focus-within {
+    outline: 2px solid Highlight;
+  }
+}

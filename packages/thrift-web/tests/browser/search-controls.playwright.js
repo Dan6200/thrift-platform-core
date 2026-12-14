@@ -15,6 +15,11 @@ async function auditSearchControls(
     throw new Error('Clearing the query must keep the dialog open')
   }
   await input.fill('shirt')
+  if (
+    await input.evaluate((el) => getComputedStyle(el).outlineStyle !== 'none')
+  ) {
+    throw new Error('The search field has a second focus outline')
+  }
   if ((await dialog.getByRole('button', { name: /close/i }).count()) !== 1) {
     throw new Error('Expected one close button in the search dialog')
   }
