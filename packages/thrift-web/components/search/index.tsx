@@ -8,11 +8,10 @@ import {
   Highlight,
   useHits,
   useInstantSearch,
+  useSearchBox,
 } from 'react-instantsearch'
 import { instantMeiliSearch } from '@meilisearch/instant-meilisearch'
 import { SearchIcon } from 'lucide-react'
-import { useAtomValue } from 'jotai'
-import { isSmallScreenAtom } from '@/atoms'
 
 if (!process.env.NEXT_PUBLIC_SEARCH || !process.env.NEXT_PUBLIC_SEARCH_KEY)
   throw new Error('Must set search url and key!')
@@ -32,7 +31,6 @@ type SearchProps = {
 
 const Search = forwardRef<HTMLDivElement, SearchProps>(
   ({ show, setShow, setShowSearchBox, className }, searchRef) => {
-    const isSmallScreen = useAtomValue(isSmallScreenAtom)
     const searchProps = {
       indexName: 'products',
       searchClient,
@@ -51,7 +49,7 @@ const Search = forwardRef<HTMLDivElement, SearchProps>(
             }
           }}
         >
-          <span className="flex min-h-11 w-full items-center rounded-md border border-input bg-background/75 backdrop-blur-xl px-3 text-sm text-foreground shadow-sm focus-within:border-primary">
+          <span className="search-field flex min-h-11 w-full items-center rounded-lg border border-input bg-background px-3 text-sm text-foreground">
             <SearchBox
               onFocus={() => setShow(true)}
               placeholder="Search products"
@@ -61,25 +59,20 @@ const Search = forwardRef<HTMLDivElement, SearchProps>(
               resetIconComponent={() => <span aria-hidden="true">Clear</span>}
               classNames={{
                 root: 'w-full',
-                submit:
-                  'text-foreground min-h-11 min-w-6 order-1 focus-visible:outline-2 focus-visible:outline-foreground',
+                submit: 'text-foreground min-h-11 min-w-6 order-1',
                 reset:
-                  'order-3 min-h-11 min-w-11 text-sm font-bold text-primary focus-visible:outline-2 focus-visible:outline-foreground',
+                  'order-3 min-h-11 min-w-11 text-sm font-bold text-primary',
                 form: 'w-full flex items-center justify-between',
                 loadingIcon: 'hidden',
                 input:
-                  '[&::-webkit-search-cancel-button]:appearance-none min-w-0 h-11 px-2 py-1 order-2 w-full bg-inherit text-foreground placeholder:text-foreground/70 focus-visible:outline-none',
+                  '[&::-webkit-search-cancel-button]:appearance-none min-w-0 h-11 px-2 py-1 order-2 w-full bg-inherit text-foreground placeholder:text-foreground/70',
               }}
             />
           </span>
           <div
-            className={`mt-3 w-full min-w-0 border-t border-border pt-2 text-popover-foreground ${show ? '' : ' hidden'}`}
+            className={`mt-3 w-full min-w-0 empty:hidden border-t border-border pt-2 text-popover-foreground ${show ? '' : ' hidden'}`}
           >
-            <CustomHits
-              isSmallScreen={isSmallScreen}
-              setShow={setShow}
-              setShowSearchBox={setShowSearchBox}
-            />
+            <CustomHits setShow={setShow} setShowSearchBox={setShowSearchBox} />
           </div>
         </div>
       </InstantSearch>
@@ -90,16 +83,16 @@ const Search = forwardRef<HTMLDivElement, SearchProps>(
 Search.displayName = 'Search'
 
 function CustomHits({
-  isSmallScreen,
   setShow,
   setShowSearchBox,
 }: {
-  isSmallScreen: boolean
   setShow: Dispatch<SetStateAction<boolean>>
   setShowSearchBox?: Dispatch<SetStateAction<boolean>>
 }) {
   const { hits } = useHits()
   const { results, status } = useInstantSearch()
+  const { query } = useSearchBox()
+  if (!query.trim()) return null
   if (status === 'error')
     return (
       <p role="alert">
@@ -131,7 +124,6 @@ function CustomHits({
         <Hit
           key={hit.objectID}
           hit={hit}
-          isSmallScreen={isSmallScreen}
           setShow={setShow}
           setShowSearchBox={setShowSearchBox}
         />
@@ -150,7 +142,6 @@ const Hit = ({
   setShowSearchBox,
 }: {
   hit: any
-  isSmallScreen: boolean
   setShow: Dispatch<SetStateAction<boolean>>
   setShowSearchBox?: Dispatch<SetStateAction<boolean>>
 }) => {
@@ -167,7 +158,7 @@ const Hit = ({
   return (
     <Link
       href={`/products/${hit.product_id}`}
-      className="my-4 p-2 rounded-md text-foreground hover:bg-accent/75 focus-visible:outline-2 focus-visible:outline-foreground flex items-center gap-4"
+      className="my-4 p-2 rounded-md text-foreground hover:bg-accent/75 flex items-center gap-4"
       onClick={() => {
         setShow(false)
         setShowSearchBox?.(false)

@@ -7,7 +7,18 @@ async function auditSearchControls(
   await trigger.click()
   const dialog = page.getByRole('dialog')
   const input = dialog.getByRole('searchbox')
+  await page.keyboard.press('Tab')
+  await dialog.focus()
+  if (
+    await dialog.evaluate((el) => getComputedStyle(el).outlineStyle !== 'none')
+  ) {
+    throw new Error('The dialog container itself has a focus outline')
+  }
+  if (await dialog.getByRole('link', { name: /dress/i }).count()) {
+    throw new Error('The empty query should not display product results')
+  }
   await input.fill('dress')
+  await dialog.getByRole('link', { name: /dress/i }).first().waitFor()
   await dialog
     .getByRole('button', { name: 'Clear search', exact: true })
     .click({ timeout: 5000 })

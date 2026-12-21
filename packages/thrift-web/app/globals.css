@@ -338,9 +338,17 @@ body {
   @apply font-serif text-2xl tracking-tight sm:text-3xl;
 }
 
-:focus-visible {
-  outline: 2px solid var(--ring);
-  outline-offset: 3px;
+/* Focus belongs to interactive controls, including when a dialog is open. */
+:where(
+  a[href],
+  button,
+  input,
+  select,
+  textarea,
+  [tabindex]:not([tabindex='-1'])
+):focus-visible {
+  outline: 2px solid var(--focus-color, var(--ring));
+  outline-offset: 2px;
 }
 
 .storefront-grid {
@@ -359,12 +367,17 @@ body {
   }
 }
 
-/* The enclosing search field supplies the focus indicator for its input. */
-.ais-SearchBox-input:focus-visible {
+/* Fields keep a single indicator inside their edge. */
+:where(input, select, textarea):focus-visible,
+.search-field:focus-within {
+  outline: 2px solid var(--focus-color, var(--ring));
+  outline-offset: -2px;
+}
+
+.search-field input:focus-visible {
   outline: none;
 }
-@media (forced-colors: active) {
-  .ais-SearchBox:focus-within {
-    outline: 2px solid Highlight;
-  }
+
+.storefront-hero {
+  --focus-color: #ffe2ac;
 }
