@@ -1,4 +1,5 @@
 async function auditHeroCarousel(page, origin = 'http://127.0.0.1:3103') {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto(origin, { waitUntil: 'domcontentloaded' })
   const hero = page.getByRole('region', { name: 'Featured collections' })
   const heading = hero.getByRole('heading', { level: 1 })
@@ -52,5 +53,37 @@ async function auditHeroCarousel(page, origin = 'http://127.0.0.1:3103') {
     ))
   ) {
     throw new Error('The carousel overflows the viewport')
+  }
+}
+
+async function auditHeroAutoplay(page, origin) {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.clock.install()
+  await page.goto(origin, { waitUntil: 'domcontentloaded' })
+  const hero = page.getByRole('region', { name: 'Featured collections' })
+  const pause = hero.getByRole('button', { name: 'Pause slideshow' })
+  await pause.waitFor({ timeout: 4000 })
+  const secondDot = hero.getByRole('button', { name: /Show slide 2/ })
+  const firstDot = hero.getByRole('button', { name: /Show slide 1/ })
+  await page.clock.runFor(7000)
+  if ((await secondDot.getAttribute('aria-current')) !== 'true') {
+    throw new Error('Autoplay did not advance to the second slide')
+  }
+  await pause.click()
+  await page.mouse.move(0, 0)
+  await page.clock.runFor(14000)
+  if ((await secondDot.getAttribute('aria-current')) !== 'true') {
+    throw new Error('Slideshow advanced while paused')
+  }
+  await firstDot.click()
+  if ((await firstDot.getAttribute('aria-current')) !== 'true') {
+    throw new Error('The dot did not select its slide')
+  }
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.reload({ waitUntil: 'domcontentloaded' })
+  await hero.getByRole('button', { name: 'Play slideshow' }).waitFor()
+  await page.clock.runFor(14000)
+  if ((await firstDot.getAttribute('aria-current')) !== 'true') {
+    throw new Error('Reduced motion left autoplay enabled')
   }
 }

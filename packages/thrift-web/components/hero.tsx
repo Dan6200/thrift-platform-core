@@ -1,9 +1,9 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ArrowUpRight, Pause, Play } from 'lucide-react'
 import fashion from '@/public/pexels-kowalievska-1040173.jpg'
 import workspace from '@/public/hero/workspace.webp'
 import wardrobe from '@/public/hero/wardrobe.webp'
@@ -47,17 +47,51 @@ const slides = [
 
 export function Hero() {
   const [active, setActive] = useState(0)
+  const [reducedMotion, setReducedMotion] = useState(true)
+  const [autoplayOverride, setAutoplayOverride] = useState<boolean | null>(null)
+  const [hovered, setHovered] = useState(false)
   const slide = slides[active]
+  const playing = autoplayOverride ?? !reducedMotion
+  const rotating = playing && !hovered
+  const PlaybackIcon = playing ? Pause : Play
+
+  useEffect(() => {
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    setReducedMotion(motion.matches)
+    const update = () => {
+      setReducedMotion(motion.matches)
+      if (motion.matches) setAutoplayOverride(null)
+    }
+    motion.addEventListener('change', update)
+    return () => motion.removeEventListener('change', update)
+  }, [])
+
+  useEffect(() => {
+    if (!rotating) return
+    const timer = window.setInterval(() => {
+      if (!document.hidden)
+        setActive((current) => (current + 1) % slides.length)
+    }, 7000)
+    return () => window.clearInterval(timer)
+  }, [rotating])
+
+  const selectSlide = (index: number) => {
+    setAutoplayOverride(false)
+    setActive(index)
+  }
 
   const move = (direction: number) =>
-    setActive(
-      (current) => (current + direction + slides.length) % slides.length,
-    )
+    selectSlide((active + direction + slides.length) % slides.length)
 
   return (
     <section
       aria-label="Featured collections"
       aria-roledescription="carousel"
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      onFocusCapture={(event) => {
+        if (event.target.matches(':focus-visible')) setAutoplayOverride(false)
+      }}
       className={`storefront-hero grid overflow-hidden rounded-2xl border border-white/15 text-[#fffaef] md:grid-cols-[1.05fr_1fr] ${slide.tone}`}
     >
       <div className="flex min-w-0 flex-col px-6 py-6 sm:px-10 sm:py-9 lg:px-14 lg:py-10">
@@ -101,7 +135,7 @@ export function Hero() {
             },
           )}
         </div>
-        <div className="mt-5 flex items-center gap-2">
+        <div className="mt-5 flex flex-wrap items-center gap-1">
           <button
             type="button"
             aria-label="Previous slide"
@@ -118,15 +152,38 @@ export function Hero() {
           >
             <ArrowRight size={19} aria-hidden="true" />
           </button>
-          <span
-            aria-hidden="true"
-            className="ml-2 text-sm tabular-nums text-[#ecede3]"
+          <div
+            role="group"
+            aria-label="Choose a slide"
+            className="mx-1 flex items-center"
           >
-            {active + 1} / {slides.length}
-          </span>
+            {slides.map(({ title }, index) => (
+              <button
+                key={title}
+                type="button"
+                aria-label={`Show slide ${index + 1}: ${title.replace('\n', ' ')}`}
+                aria-current={active === index ? 'true' : undefined}
+                onClick={() => selectSlide(index)}
+                className="group grid h-11 w-7 place-items-center rounded-md"
+              >
+                <span
+                  aria-hidden="true"
+                  className="size-2.5 rounded-full border border-[#f2e1bb]/80 group-hover:bg-[#f2e1bb]/40 group-aria-[current=true]:bg-[#f2e1bb]"
+                />
+              </button>
+            ))}
+          </div>
+          <button
+            type="button"
+            aria-label={playing ? 'Pause slideshow' : 'Play slideshow'}
+            onClick={() => setAutoplayOverride(!playing)}
+            className="grid size-11 place-items-center rounded-full border border-white/35 hover:bg-white/10"
+          >
+            <PlaybackIcon size={17} aria-hidden="true" />
+          </button>
           <span
             className="sr-only"
-            role="status"
+            aria-live={rotating ? 'off' : 'polite'}
           >{`Slide ${active + 1} of ${slides.length}. ${slide.title.replace('\n', ' ')}`}</span>
         </div>
       </div>
