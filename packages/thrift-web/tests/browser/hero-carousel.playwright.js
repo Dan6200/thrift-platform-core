@@ -19,7 +19,9 @@ async function auditHeroCarousel(page, origin = 'http://127.0.0.1:3103') {
     ) {
       throw new Error(`Wrong destination for ${cta}`)
     }
-    await hero.locator('img').evaluate((image) => image.decode())
+    await hero
+      .locator('[data-active-image] img')
+      .evaluate((image) => image.decode())
   }
 
   await check('Find your next favorite.', 'Shop all products', '/products')
@@ -85,5 +87,38 @@ async function auditHeroAutoplay(page, origin) {
   await page.clock.runFor(14000)
   if ((await firstDot.getAttribute('aria-current')) !== 'true') {
     throw new Error('Reduced motion left autoplay enabled')
+  }
+}
+
+async function auditHeroTransition(page, origin) {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.goto(origin, { waitUntil: 'domcontentloaded' })
+  const hero = page.getByRole('region', { name: 'Featured collections' })
+  const imageNodes = await hero.locator('img').elementHandles()
+  if (imageNodes.length !== 3) {
+    throw new Error('Hero images should stay mounted between slide changes')
+  }
+  await Promise.all(
+    imageNodes.map((node) => node.evaluate((img) => img.decode())),
+  )
+  const before = await hero.boundingBox()
+  await hero.getByRole('button', { name: 'Next slide' }).click()
+  const incoming = hero.locator('[data-active-image]')
+  const fading = await incoming.evaluate((el) =>
+    el
+      .getAnimations()
+      .some((animation) => animation.transitionProperty === 'opacity'),
+  )
+  if (!fading) {
+    throw new Error('The next image should crossfade into view')
+  }
+  const after = await hero.boundingBox()
+  if (before?.height !== after?.height) {
+    throw new Error('The hero height changed during the transition')
+  }
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await hero.getByRole('button', { name: 'Next slide' }).click()
+  if (await incoming.evaluate((el) => el.getAnimations().length)) {
+    throw new Error('Reduced motion should disable the image fade')
   }
 }

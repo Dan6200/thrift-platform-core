@@ -386,3 +386,39 @@ body {
 .storefront-hero {
   --focus-color: #ffe2ac;
 }
+
+.hero-photo,
+.hero-copy {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.hero-photo[data-active-image],
+.hero-copy[data-active-copy] {
+  opacity: 1;
+  visibility: visible;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-photo {
+    transition:
+      opacity 420ms ease-in-out,
+      visibility 0s 420ms;
+  }
+
+  .hero-copy {
+    transition:
+      opacity 140ms ease-out,
+      visibility 0s 140ms;
+  }
+
+  .hero-photo[data-active-image] {
+    transition-delay: 0s;
+  }
+
+  .hero-copy[data-active-copy] {
+    transition:
+      opacity 240ms ease-out 100ms,
+      visibility 0s;
+  }
+}

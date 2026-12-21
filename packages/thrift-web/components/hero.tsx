@@ -92,7 +92,7 @@ export function Hero() {
       onFocusCapture={(event) => {
         if (event.target.matches(':focus-visible')) setAutoplayOverride(false)
       }}
-      className={`storefront-hero grid overflow-hidden rounded-2xl border border-white/15 text-[#fffaef] md:grid-cols-[1.05fr_1fr] ${slide.tone}`}
+      className={`storefront-hero grid overflow-hidden rounded-2xl border border-white/15 text-[#fffaef] motion-safe:transition-colors motion-safe:duration-[420ms] md:grid-cols-[1.05fr_1fr] ${slide.tone}`}
     >
       <div className="flex min-w-0 flex-col px-6 py-6 sm:px-10 sm:py-9 lg:px-14 lg:py-10">
         <div className="grid flex-1">
@@ -101,12 +101,14 @@ export function Hero() {
               { title, description, href, cta, actionClass, sellerLink },
               index,
             ) => {
-              const Heading = index === active ? 'h1' : 'div'
+              const isActive = index === active
+              const Heading = isActive ? 'h1' : 'div'
               return (
                 <div
                   key={href}
-                  aria-hidden={index !== active}
-                  className={`col-start-1 row-start-1 flex flex-col items-start justify-center ${index !== active ? 'invisible' : ''}`}
+                  inert={!isActive}
+                  data-active-copy={isActive || undefined}
+                  className="hero-copy col-start-1 row-start-1 flex flex-col items-start justify-center"
                 >
                   <Heading className="whitespace-pre-line font-serif text-[clamp(2.4rem,5.7vw,5.5rem)] leading-[1.04] tracking-[-0.055em]">
                     {title}
@@ -188,15 +190,24 @@ export function Hero() {
         </div>
       </div>
       <div className="relative aspect-[2/1] md:aspect-auto">
-        <Image
-          key={slide.href}
-          src={slide.image}
-          alt=""
-          fill
-          priority={active === 0}
-          sizes="(min-width: 1440px) 680px, (min-width: 768px) 48vw, 100vw"
-          className={`object-cover ${slide.imagePosition}`}
-        />
+        {slides.map(({ href, image, imagePosition }, index) => (
+          <div
+            key={href}
+            className="hero-photo absolute inset-0"
+            data-active-image={index === active || undefined}
+          >
+            <Image
+              src={image}
+              alt=""
+              fill
+              priority={index === 0}
+              loading={index === 0 ? undefined : 'eager'}
+              fetchPriority={index === 0 ? undefined : 'low'}
+              sizes="(min-width: 1440px) 680px, (min-width: 768px) 48vw, 100vw"
+              className={`object-cover ${imagePosition}`}
+            />
+          </div>
+        ))}
       </div>
     </section>
   )
