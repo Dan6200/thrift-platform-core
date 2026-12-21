@@ -66,36 +66,39 @@ export function Hero() {
             (
               { title, description, href, cta, actionClass, sellerLink },
               index,
-            ) => (
-              <div
-                key={href}
-                aria-hidden={index !== active}
-                className={`col-start-1 row-start-1 flex flex-col items-start justify-center ${index !== active ? 'invisible' : ''}`}
-              >
-                <h1 className="whitespace-pre-line font-serif text-[clamp(2.4rem,5.7vw,5.5rem)] leading-[1.04] tracking-[-0.055em]">
-                  {title}
-                </h1>
-                <p className="mt-4 max-w-sm text-base leading-relaxed text-[#ecede3] sm:text-lg">
-                  {description}
-                </p>
-                <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-1 sm:mt-7">
-                  <Link
-                    href={href}
-                    className={`inline-flex min-h-12 items-center gap-3 rounded-md px-5 font-bold ${actionClass}`}
-                  >
-                    {cta} <ArrowUpRight size={18} aria-hidden="true" />
-                  </Link>
-                  {sellerLink && (
+            ) => {
+              const Heading = index === active ? 'h1' : 'div'
+              return (
+                <div
+                  key={href}
+                  aria-hidden={index !== active}
+                  className={`col-start-1 row-start-1 flex flex-col items-start justify-center ${index !== active ? 'invisible' : ''}`}
+                >
+                  <Heading className="whitespace-pre-line font-serif text-[clamp(2.4rem,5.7vw,5.5rem)] leading-[1.04] tracking-[-0.055em]">
+                    {title}
+                  </Heading>
+                  <p className="mt-4 max-w-sm text-base leading-relaxed text-[#ecede3] sm:text-lg">
+                    {description}
+                  </p>
+                  <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-1 sm:mt-7">
                     <Link
-                      href="/create-store"
-                      className="inline-flex min-h-11 items-center text-sm text-[#f9ebd5] underline decoration-[#c7b695] underline-offset-4 hover:text-white"
+                      href={href}
+                      className={`inline-flex min-h-12 items-center gap-3 rounded-md px-5 font-bold ${actionClass}`}
                     >
-                      Start selling
+                      {cta} <ArrowUpRight size={18} aria-hidden="true" />
                     </Link>
-                  )}
+                    {sellerLink && (
+                      <Link
+                        href="/create-store"
+                        className="inline-flex min-h-11 items-center text-sm text-[#f9ebd5] underline decoration-[#c7b695] underline-offset-4 hover:text-white"
+                      >
+                        Start selling
+                      </Link>
+                    )}
+                  </div>
                 </div>
-              </div>
-            ),
+              )
+            },
           )}
         </div>
         <div className="mt-5 flex items-center gap-2">
