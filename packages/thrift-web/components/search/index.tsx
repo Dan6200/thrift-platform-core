@@ -8,7 +8,6 @@ import {
   Highlight,
   useHits,
   useInstantSearch,
-  useSearchBox,
 } from 'react-instantsearch'
 import { instantMeiliSearch } from '@meilisearch/instant-meilisearch'
 import { SearchIcon } from 'lucide-react'
@@ -90,9 +89,8 @@ function CustomHits({
   setShowSearchBox?: Dispatch<SetStateAction<boolean>>
 }) {
   const { hits } = useHits()
-  const { results, status } = useInstantSearch()
-  const { query } = useSearchBox()
-  if (!query.trim()) return null
+  const { indexUiState, results, status } = useInstantSearch()
+  if (!indexUiState.query?.trim()) return null
   if (status === 'error')
     return (
       <p role="alert">
