@@ -1,50 +1,141 @@
+'use client'
+
+import { useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react'
 import fashion from '@/public/pexels-kowalievska-1040173.jpg'
+import workspace from '@/public/hero/workspace.webp'
+import wardrobe from '@/public/hero/wardrobe.webp'
+
+const slides = [
+  {
+    title: 'Find your\nnext favorite.',
+    description:
+      'Shop fashion, electronics, and everyday essentials from independent sellers.',
+    image: fashion,
+    imagePosition: 'object-[center_49%]',
+    tone: 'bg-[#1b352c]',
+    actionClass: 'bg-[#f2e1bb] text-[#27271f] hover:bg-[#fff1d2]',
+    href: '/products',
+    cta: 'Shop all products',
+    sellerLink: true,
+  },
+  {
+    title: 'Upgrade your\neveryday tech.',
+    description:
+      'Explore laptops, headphones, and accessories for work, play, and everything in between.',
+    image: workspace,
+    imagePosition: 'object-center',
+    tone: 'bg-[#233438]',
+    actionClass: 'bg-[#d5e8e4] text-[#203635] hover:bg-[#e7f4f1]',
+    href: '/categories/electronics',
+    cta: 'Explore electronics',
+  },
+  {
+    title: 'Make it\nyour style.',
+    description:
+      'Browse women’s clothing and accessories from independent sellers.',
+    image: wardrobe,
+    imagePosition: 'object-[center_63%]',
+    tone: 'bg-[#3e3029]',
+    actionClass: 'bg-[#f2dbca] text-[#3b2a22] hover:bg-[#fff0e5]',
+    href: '/subcategories/womens-fashion',
+    cta: 'Shop women’s fashion',
+  },
+]
 
 export function Hero() {
+  const [active, setActive] = useState(0)
+  const slide = slides[active]
+
+  const move = (direction: number) =>
+    setActive(
+      (current) => (current + direction + slides.length) % slides.length,
+    )
+
   return (
     <section
-      aria-labelledby="hero-heading"
-      className="grid overflow-hidden rounded-2xl border border-[#214037] bg-[#17342c] text-[#fffaef] dark:border-[#455a4e] dark:bg-[#1b3028] md:grid-cols-[1.05fr_1fr]"
+      aria-label="Featured collections"
+      aria-roledescription="carousel"
+      className={`storefront-hero grid overflow-hidden rounded-2xl border border-white/15 text-[#fffaef] md:grid-cols-[1.05fr_1fr] ${slide.tone}`}
     >
-      <div className="flex flex-col items-start justify-center px-6 py-8 sm:p-12 lg:p-16">
-        <h1
-          id="hero-heading"
-          className="font-serif text-[clamp(2.75rem,6.4vw,6rem)] leading-[1.02] tracking-[-0.055em]"
-        >
-          Find your
-          <br />
-          next favorite.
-        </h1>
-        <p className="mt-4 max-w-sm sm:mt-6 text-base leading-relaxed text-[#ecede3] sm:text-lg">
-          Shop fashion, electronics, and everyday essentials from independent
-          sellers.
-        </p>
-        <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-1 sm:mt-8">
-          <Link
-            href="/products"
-            className="focus-visible:outline-[#ffd5a9] inline-flex min-h-12 items-center gap-3 rounded-md bg-[#f2e1bb] px-5 font-bold text-[#27271f] hover:bg-[#fff1d2]"
+      <div className="flex min-w-0 flex-col px-6 py-6 sm:px-10 sm:py-9 lg:px-14 lg:py-10">
+        <div className="grid flex-1">
+          {slides.map(
+            (
+              { title, description, href, cta, actionClass, sellerLink },
+              index,
+            ) => (
+              <div
+                key={href}
+                aria-hidden={index !== active}
+                className={`col-start-1 row-start-1 flex flex-col items-start justify-center ${index !== active ? 'invisible' : ''}`}
+              >
+                <h1 className="whitespace-pre-line font-serif text-[clamp(2.4rem,5.7vw,5.5rem)] leading-[1.04] tracking-[-0.055em]">
+                  {title}
+                </h1>
+                <p className="mt-4 max-w-sm text-base leading-relaxed text-[#ecede3] sm:text-lg">
+                  {description}
+                </p>
+                <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-1 sm:mt-7">
+                  <Link
+                    href={href}
+                    className={`inline-flex min-h-12 items-center gap-3 rounded-md px-5 font-bold ${actionClass}`}
+                  >
+                    {cta} <ArrowUpRight size={18} aria-hidden="true" />
+                  </Link>
+                  {sellerLink && (
+                    <Link
+                      href="/create-store"
+                      className="inline-flex min-h-11 items-center text-sm text-[#f9ebd5] underline decoration-[#c7b695] underline-offset-4 hover:text-white"
+                    >
+                      Start selling
+                    </Link>
+                  )}
+                </div>
+              </div>
+            ),
+          )}
+        </div>
+        <div className="mt-5 flex items-center gap-2">
+          <button
+            type="button"
+            aria-label="Previous slide"
+            onClick={() => move(-1)}
+            className="grid size-11 place-items-center rounded-full border border-white/35 hover:bg-white/10"
           >
-            Shop all products <ArrowUpRight size={18} aria-hidden="true" />
-          </Link>
-          <Link
-            href="/create-store"
-            className="focus-visible:outline-[#ffd5a9] inline-flex min-h-11 items-center text-sm text-[#f9ebd5] underline decoration-[#c7b695] underline-offset-4 hover:text-white"
+            <ArrowLeft size={19} aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            aria-label="Next slide"
+            onClick={() => move(1)}
+            className="grid size-11 place-items-center rounded-full border border-white/35 hover:bg-white/10"
           >
-            Start selling
-          </Link>
+            <ArrowRight size={19} aria-hidden="true" />
+          </button>
+          <span
+            aria-hidden="true"
+            className="ml-2 text-sm tabular-nums text-[#ecede3]"
+          >
+            {active + 1} / {slides.length}
+          </span>
+          <span
+            className="sr-only"
+            role="status"
+          >{`Slide ${active + 1} of ${slides.length}. ${slide.title.replace('\n', ' ')}`}</span>
         </div>
       </div>
-      <div className="relative min-h-44 sm:min-h-72 md:min-h-full">
+      <div className="relative aspect-[2/1] md:aspect-auto">
         <Image
-          src={fashion}
+          key={slide.href}
+          src={slide.image}
           alt=""
           fill
-          priority
+          priority={active === 0}
           sizes="(min-width: 1440px) 680px, (min-width: 768px) 48vw, 100vw"
-          className="object-cover object-[center_49%]"
+          className={`object-cover ${slide.imagePosition}`}
         />
       </div>
     </section>

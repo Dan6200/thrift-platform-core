@@ -11,7 +11,7 @@ describe('home route rendering', () => {
       resolve(process.cwd(), 'components/hero.tsx'),
       'utf8',
     )
-    assert.match(hero, /href="\/products"/)
+    assert.match(hero, /href: '\/products'/)
     assert.doesNotMatch(pageSource, /verifySession|isAuthenticated/)
   })
 
