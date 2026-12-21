@@ -90,7 +90,7 @@ function CustomHits({
 }) {
   const { hits } = useHits()
   const { indexUiState, results, status } = useInstantSearch()
-  if (!indexUiState.query?.trim()) return null
+  if (!indexUiState?.query?.trim()) return null
   if (status === 'error')
     return (
       <p role="alert">
