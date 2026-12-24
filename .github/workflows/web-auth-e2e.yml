@@ -20,7 +20,6 @@ jobs:
       NEXT_PUBLIC_SEARCH: ${{ vars.NEXT_PUBLIC_SEARCH }}
       NEXT_PUBLIC_SEARCH_KEY: ${{ vars.NEXT_PUBLIC_SEARCH_KEY }}
       NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME: ${{ vars.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME }}
-      THRIFT_AUTH_TEST_TMPDIR: ${{ runner.temp }}
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -36,3 +35,5 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm --filter thrift-web exec playwright install --with-deps chromium
       - run: pnpm --filter thrift-web test:auth:e2e
+        env:
+          THRIFT_AUTH_TEST_TMPDIR: ${{ runner.temp }}
