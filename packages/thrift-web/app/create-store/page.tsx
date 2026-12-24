@@ -17,12 +17,11 @@ export default function CreateStore() {
   const router = useRouter()
 
   useEffect(() => {
-    // If user is not logged in, redirect to sign-in
-    setTimeout(() => {
-      if (userAccount === null) {
-        router.push('/auth/login')
-      }
+    if (userAccount !== null) return
+    const timeout = setTimeout(() => {
+      router.replace('/auth/login?redirect=/create-store')
     }, 2000)
+    return () => clearTimeout(timeout)
   }, [userAccount, router])
 
   if (userAccount === null) {

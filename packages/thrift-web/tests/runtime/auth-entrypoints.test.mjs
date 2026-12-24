@@ -23,3 +23,16 @@ test('an invalid confirmation link leads to a recoverable sign-in message', asyn
   assert.equal(new URL(response.url).pathname, '/auth/login')
   assert.match(await response.text(), /confirmation link is invalid or expired/i)
 })
+
+test('protected pages keep the browser origin and full return path at sign-in', async () => {
+  const web = process.env.SMOKE_WEB_URL
+  assert.ok(web, 'Set SMOKE_WEB_URL')
+  const response = await fetch(new URL('/checkout?step=delivery', web), {
+    redirect: 'manual',
+  })
+  assert.equal(response.status, 307)
+  assert.equal(
+    response.headers.get('location'),
+    '/auth/login?redirect=%2Fcheckout%3Fstep%3Ddelivery',
+  )
+})

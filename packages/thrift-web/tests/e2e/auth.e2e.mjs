@@ -6,7 +6,7 @@ import { chromium } from 'playwright'
 import { createClient } from '@supabase/supabase-js'
 
 const origin = 'http://127.0.0.1:3108'
-const protectedPath = '/create-store'
+const protectedPath = '/create-store?source=auth-test'
 const inbox = 'http://127.0.0.1:55324'
 const requiredEnv = (name) => {
   const value = process.env[name]
