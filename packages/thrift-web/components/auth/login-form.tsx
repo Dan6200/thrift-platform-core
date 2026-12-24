@@ -121,7 +121,7 @@ export function LoginForm({
                         <div className="flex items-center">
                           <FormLabel>Password</FormLabel>
                           <Link
-                            href="#"
+                            href="/auth/forgot-password"
                             className="ml-auto text-sm underline-offset-2 hover:underline"
                           >
                             Forgot your password?

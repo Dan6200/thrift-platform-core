@@ -6,7 +6,7 @@ import { z } from 'zod'
 import { toast } from '@/components/ui/use-toast'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
-import { useTransition } from 'react'
+import { useState, useTransition } from 'react'
 
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
@@ -51,6 +51,7 @@ export function RegisterForm({
 }: React.ComponentProps<'div'>) {
   const router = useRouter()
   const [isPending, startTransition] = useTransition()
+  const [needsConfirmation, setNeedsConfirmation] = useState(false)
 
   const form = useForm<z.infer<typeof RegisterFormSchema>>({
     resolver: zodResolver(RegisterFormSchema),
@@ -81,14 +82,31 @@ export function RegisterForm({
           description: result.error,
           variant: 'destructive',
         })
+      } else if (result.data?.needsConfirmation) {
+        setNeedsConfirmation(true)
       } else {
-        toast({
-          title: 'Registration Successful',
-          description: 'Please check your email to verify your account.',
-        })
-        router.push('/auth/login')
+        router.replace('/')
+        router.refresh()
       }
     })
+  }
+
+  if (needsConfirmation) {
+    return (
+      <section className="rounded-2xl border border-border bg-card p-6 sm:p-8">
+        <h1 className="storefront-heading">Check your email</h1>
+        <p className="mt-3 text-muted-foreground">
+          Open the confirmation link in this browser to finish creating your
+          account.
+        </p>
+        <Link
+          href="/auth/login"
+          className="mt-4 inline-flex min-h-11 items-center text-primary underline"
+        >
+          Back to sign in
+        </Link>
+      </section>
+    )
   }
 
   return (

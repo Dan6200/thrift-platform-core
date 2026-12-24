@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict'
+import test from 'node:test'
+
+test('password recovery is reachable from the sign-in form', async () => {
+  const web = process.env.SMOKE_WEB_URL
+  assert.ok(web, 'Set SMOKE_WEB_URL')
+  const signIn = await fetch(new URL('/auth/login', web))
+  assert.equal(signIn.status, 200)
+  assert.match(await signIn.text(), /href="\/auth\/forgot-password"/)
+  const recovery = await fetch(new URL('/auth/forgot-password', web))
+  assert.equal(recovery.status, 200)
+  assert.match(await recovery.text(), /Send reset link/)
+})

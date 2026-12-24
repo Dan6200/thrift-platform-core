@@ -1,5 +1,5 @@
 'use server'
-import { cookies } from 'next/headers'
+import { cookies, headers } from 'next/headers'
 import { createServerClient } from '@supabase/ssr'
 import redis from '@/lib/redis' // Upstash Redis client
 import { NextRequest, NextResponse } from 'next/server'
@@ -114,17 +114,14 @@ export async function signup(formData: FormData) {
     }
   }
 
-  const { is_vendor, ...rest } = validatedFields.data
+  const { email, password, is_vendor, ...profile } = validatedFields.data
 
-  const { error } = await supabase.auth.signUp({
-    email: rest.email,
-    password: rest.password,
+  const { data, error } = await supabase.auth.signUp({
+    email,
+    password,
     options: {
-      data: {
-        ...rest,
-        is_vendor: is_vendor || false,
-        is_customer: !is_vendor,
-      },
+      emailRedirectTo: await authCallbackUrl('signup'),
+      data: { ...profile, is_vendor, is_customer: !is_vendor },
     },
   })
 
@@ -137,8 +134,78 @@ export async function signup(formData: FormData) {
 
   return {
     error: null,
-    data: { message: 'Confirmation link sent.' },
+    data: { needsConfirmation: !data.session },
   }
+}
+
+async function authCallbackUrl(flow: 'signup' | 'recovery') {
+  const origin = (await headers()).get('origin')
+  const url = new URL(
+    '/auth/callback',
+    origin || 'https://web.thrift-commerce.workers.dev',
+  )
+  url.searchParams.set('flow', flow)
+  return url.toString()
+}
+
+export async function requestPasswordReset(
+  _state: AuthFormState,
+  formData: FormData,
+) {
+  const email = z.email().safeParse(formData.get('email'))
+  if (!email.success) return { error: 'Enter a valid email address.' }
+
+  const supabase = await createSupabaseServerClient()
+  const { error } = await supabase.auth.resetPasswordForEmail(email.data, {
+    redirectTo: await authCallbackUrl('recovery'),
+  })
+
+  if (error && error.status !== 429) {
+    console.error('Password reset request failed:', error.code)
+    return {
+      error: 'We couldn’t send a reset link right now. Try again later.',
+    }
+  }
+
+  return {
+    message: 'If an account exists for this email, we’ll send a reset link.',
+  }
+}
+
+type AuthFormState = { error?: string; message?: string }
+
+export async function resetPassword(_state: AuthFormState, formData: FormData) {
+  const password = z.string().min(8).safeParse(formData.get('password'))
+  if (!password.success) return { error: 'Use at least eight characters.' }
+  if (password.data !== formData.get('confirm_password')) {
+    return { error: 'The passwords don’t match.' }
+  }
+
+  const supabase = await createSupabaseServerClient()
+  const {
+    data: { user },
+  } = await supabase.auth.getUser()
+  if (!user)
+    return { error: 'Your session has expired. Request a new reset link.' }
+
+  const { error } = await supabase.auth.updateUser({ password: password.data })
+  if (error) {
+    return {
+      error:
+        error.code === 'same_password'
+          ? 'Choose a password you haven’t used before.'
+          : 'We couldn’t update your password. Try again or request a new reset link.',
+    }
+  }
+
+  const { error: signOutError } = await supabase.auth.signOut()
+  if (signOutError) {
+    console.error('Sign-out after password reset failed:', signOutError.code)
+    return {
+      message: 'Your password was updated. Sign out when you’re finished.',
+    }
+  }
+  return { message: 'Your password was updated. You can now sign in.' }
 }
 
 const LoginSchema = z.object({
