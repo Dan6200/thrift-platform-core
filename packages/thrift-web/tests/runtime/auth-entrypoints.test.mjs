@@ -11,3 +11,12 @@ test('password recovery is reachable from the sign-in form', async () => {
   assert.equal(recovery.status, 200)
   assert.match(await recovery.text(), /Send reset link/)
 })
+
+test('an invalid confirmation link leads to a recoverable sign-in message', async () => {
+  const web = process.env.SMOKE_WEB_URL
+  assert.ok(web, 'Set SMOKE_WEB_URL')
+  const response = await fetch(new URL('/auth/callback?flow=signup', web))
+  assert.equal(response.status, 200)
+  assert.equal(new URL(response.url).pathname, '/auth/login')
+  assert.match(await response.text(), /confirmation link is invalid or expired/i)
+})
