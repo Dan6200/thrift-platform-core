@@ -76,13 +76,13 @@ export function RegisterForm({
 
       const result = await signup(formData)
 
-      if (result.error) {
+      if (result.error !== null) {
         toast({
           title: 'Registration Failed',
           description: result.error,
           variant: 'destructive',
         })
-      } else if (result.data?.needsConfirmation) {
+      } else if (result.data.needsConfirmation) {
         setNeedsConfirmation(true)
       } else {
         router.replace('/')

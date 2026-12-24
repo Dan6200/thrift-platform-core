@@ -94,7 +94,12 @@ const SignUpSchema = z.object({
   is_vendor: z.boolean(),
 })
 
-export async function signup(formData: FormData) {
+export async function signup(
+  formData: FormData,
+): Promise<
+  | { error: string; data: Record<string, string[]> | null }
+  | { error: null; data: { needsConfirmation: boolean } }
+> {
   const supabase = await createSupabaseServerClient()
 
   const validatedFields = SignUpSchema.safeParse({
@@ -151,7 +156,7 @@ async function authCallbackUrl(flow: 'signup' | 'recovery') {
 export async function requestPasswordReset(
   _state: AuthFormState,
   formData: FormData,
-) {
+): Promise<AuthFormState> {
   const email = z.email().safeParse(formData.get('email'))
   if (!email.success) return { error: 'Enter a valid email address.' }
 
@@ -174,7 +179,10 @@ export async function requestPasswordReset(
 
 type AuthFormState = { error?: string; message?: string }
 
-export async function resetPassword(_state: AuthFormState, formData: FormData) {
+export async function resetPassword(
+  _state: AuthFormState,
+  formData: FormData,
+): Promise<AuthFormState> {
   const password = z.string().min(8).safeParse(formData.get('password'))
   if (!password.success) return { error: 'Use at least eight characters.' }
   if (password.data !== formData.get('confirm_password')) {
