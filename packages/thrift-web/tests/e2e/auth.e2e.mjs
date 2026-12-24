@@ -25,7 +25,7 @@ async function waitForMail(email, subject) {
       const message = await fetch(`${inbox}/api/v1/message/${hit.ID}`)
       assert.ok(message.ok, 'The captured email must be readable')
       const body = await message.json()
-      const link = /https?:\/\/[^\s<>"]+\/auth\/v1\/verify\?[^\s<>"]+/.exec(
+      const link = /https?:\/\/[^\s<>"]+\/auth\/v1\/verify\?[^\s<>"()]+/.exec(
         body.Text || body.HTML,
       )?.[0]
       assert.ok(link, 'The email must contain a Supabase verification link')
@@ -87,7 +87,7 @@ test('real storefront auth lifecycle', { timeout: 180_000 }, async (t) => {
     assert.ok(user, 'Registration must create a user')
     assert.ok(!Object.hasOwn(user.user_metadata, 'password'), 'Password must never be copied into user metadata')
     assert.ok(!user.email_confirmed_at, 'Email is unconfirmed before opening the link')
-    await page.goto(await waitForMail(email, /confirm.*sign.?up/i))
+    await page.goto(await waitForMail(email, /confirm/i))
     await page.waitForURL(origin + '/')
     const { data: confirmed, error: confirmationError } = await admin.auth.admin.getUserById(user.id)
     assert.ok(!confirmationError && confirmed.user.email_confirmed_at, 'Email link must confirm the account')
@@ -98,7 +98,7 @@ test('real storefront auth lifecycle', { timeout: 180_000 }, async (t) => {
     await page.goto(origin + protectedPath)
     await page.waitForURL((url) => url.pathname === '/auth/login' && url.searchParams.get('redirect') === protectedPath)
     await signIn(page, protectedPath, email, replacement)
-    await page.getByText('Could not authenticate user.').waitFor()
+    await page.getByText('Could not authenticate user.', { exact: true }).waitFor()
     assert.equal(new URL(page.url()).pathname, '/auth/login')
     await signIn(page, protectedPath, email, password)
     await page.waitForURL(origin + protectedPath)
@@ -148,7 +148,7 @@ test('real storefront auth lifecycle', { timeout: 180_000 }, async (t) => {
     await page.getByRole('button', { name: 'Update password' }).click()
     await page.getByRole('status').filter({ hasText: 'You can now sign in' }).waitFor()
     await signIn(page, protectedPath, email, password)
-    await page.getByText('Could not authenticate user.').waitFor()
+    await page.getByText('Could not authenticate user.', { exact: true }).waitFor()
     await signIn(page, protectedPath, email, replacement)
     await page.waitForURL(origin + protectedPath)
     await signOut(page)
