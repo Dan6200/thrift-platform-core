@@ -324,16 +324,13 @@ export async function updateSession(
   // 1. User is trying to access a protected path (e.g., /admin)
   if (isProtectedPath) {
     if (!sessionVerified) {
-      const params = new URLSearchParams({
+      const url = request.nextUrl.clone()
+      url.pathname = '/auth/login'
+      url.search = new URLSearchParams({
         redirect: pathname + request.nextUrl.search,
-      })
-      const response = new NextResponse(null, {
-        status: 307,
-        headers: {
-          Location: `/auth/login?${params}`,
-          'Cache-Control': 'no-store',
-        },
-      })
+      }).toString()
+      const response = NextResponse.redirect(url)
+      response.headers.set('Cache-Control', 'no-store')
       supabaseResponse.cookies
         .getAll()
         .forEach((cookie) => response.cookies.set(cookie))
