@@ -60,7 +60,7 @@ curl --retry 10 --retry-connrefused --retry-delay 1 -fsS -X POST \
 
 cd "$web_dir"
 pnpm build
-pnpm exec next start --hostname 127.0.0.1 --port 3108 >"$stack/web.log" 2>&1 &
+node node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3108 >"$stack/web.log" 2>&1 &
 web_pid=$!
 curl --retry 25 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:3108/auth/login >/dev/null
 echo "E2E logs: $stack"
