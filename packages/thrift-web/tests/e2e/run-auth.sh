@@ -64,4 +64,4 @@ node node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3108 >"$s
 web_pid=$!
 curl --retry 25 --retry-all-errors --retry-delay 1 -fsS http://127.0.0.1:3108/auth/login >/dev/null
 echo "E2E logs: $stack"
-node --test tests/e2e/auth.e2e.mjs
+TMPDIR="${AUTH_E2E_BROWSER_TMPDIR:-/tmp}" node --test tests/e2e/auth.e2e.mjs
