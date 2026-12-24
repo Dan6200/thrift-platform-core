@@ -138,6 +138,8 @@ test('real storefront auth lifecycle', { timeout: 180_000 }, async (t) => {
 
   await t.test('recovery email changes the password and the old password is rejected', async () => {
     await page.getByRole('link', { name: 'Forgot your password?' }).click()
+    await page.waitForURL('**/auth/forgot-password')
+    await page.getByRole('heading', { name: 'Reset your password' }).waitFor()
     await page.getByLabel('Email').fill(email)
     await page.getByRole('button', { name: 'Send reset link' }).click()
     await page.getByRole('status').filter({ hasText: 'send a reset link' }).waitFor()
