@@ -1,5 +1,6 @@
 'use server'
 import { cookies, headers } from 'next/headers'
+import { redirect } from 'next/navigation'
 import { createServerClient } from '@supabase/ssr'
 import redis from '@/lib/redis' // Upstash Redis client
 import { NextRequest, NextResponse } from 'next/server'
@@ -213,7 +214,7 @@ export async function resetPassword(
       message: 'Your password was updated. Sign out when you’re finished.',
     }
   }
-  return { message: 'Your password was updated. You can now sign in.' }
+  redirect('/auth/login?password=updated')
 }
 
 const LoginSchema = z.object({
