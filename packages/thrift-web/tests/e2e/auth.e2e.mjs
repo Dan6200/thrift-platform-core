@@ -5,7 +5,7 @@ import { setTimeout as delay } from 'node:timers/promises'
 import { chromium } from 'playwright'
 import { createClient } from '@supabase/supabase-js'
 
-const origin = 'http://127.0.0.1:3108'
+const origin = 'http://localhost:3108'
 const protectedPath = '/create-store?source=auth-test'
 const inbox = 'http://127.0.0.1:55324'
 const requiredEnv = (name) => {
@@ -134,6 +134,7 @@ test('real storefront auth lifecycle', { timeout: 180_000 }, async (t) => {
     await signOut(page)
     await page.goto(origin + protectedPath)
     await page.waitForURL((url) => url.pathname === '/auth/login')
+    assert.equal(new URL(page.url()).origin, origin, 'The sign-in redirect must preserve the browser origin')
   })
 
   await t.test('recovery email changes the password and the old password is rejected', async () => {
@@ -143,7 +144,13 @@ test('real storefront auth lifecycle', { timeout: 180_000 }, async (t) => {
     await page.getByLabel('Email').fill(email)
     await page.getByRole('button', { name: 'Send reset link' }).click()
     await page.getByRole('status').filter({ hasText: 'send a reset link' }).waitFor()
-    await page.goto(await waitForMail(email, /reset.*password/i))
+    const recoveryLink = await waitForMail(email, /reset.*password/i)
+    assert.equal(
+      new URL(recoveryLink).searchParams.get('redirect_to'),
+      origin + '/auth/callback?flow=recovery',
+      'The recovery email must return to the callback on the browser origin',
+    )
+    await page.goto(recoveryLink)
     await page.waitForURL(origin + '/auth/reset-password')
     await page.getByLabel('New password', { exact: true }).fill(replacement)
     await page.getByLabel('Confirm new password', { exact: true }).fill(replacement)

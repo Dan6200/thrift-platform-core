@@ -30,8 +30,8 @@ cp -R "$source_config/migrations" "$stack/supabase/"
 sed -E '
   s/^project_id = .*/project_id = "thrift-web-auth-e2e"/
   s/5432([0-9])/5532\1/g
-  s/127\.0\.0\.1:3000/127.0.0.1:3108/g
-  s/^additional_redirect_urls = .*/additional_redirect_urls = ["http:\/\/127.0.0.1:3108\/auth\/callback?flow=signup", "http:\/\/127.0.0.1:3108\/auth\/callback?flow=recovery"]/
+  s/127\.0\.0\.1:3000/localhost:3108/g
+  s/^additional_redirect_urls = .*/additional_redirect_urls = ["http:\/\/localhost:3108\/auth\/callback?flow=signup", "http:\/\/localhost:3108\/auth\/callback?flow=recovery"]/
   s/^enable_confirmations = false/enable_confirmations = true/
   s/^jwt_expiry = 3600/jwt_expiry = 120/
   /^\[inbucket\]/,+1 s/^enabled = false/enabled = true/
