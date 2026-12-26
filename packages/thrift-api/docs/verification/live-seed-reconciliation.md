@@ -60,3 +60,22 @@ The seed-file correction was separately covered by two real PostgreSQL
 expression checks and the full **474-test** API CI run. The production operation
 was verified by its transaction checks and actual persisted/API values; that
 CI run did not itself mutate or validate the live database.
+
+## Remaining default variants (2026-12-26)
+
+Reconciled the eleven legacy `*_DEFAULT_SKU` variants after checking each price
+against the existing seed category anchors and product ID spread. The plush
+bear's existing clearance price was preserved in naira. Each variant now uses
+`THR-<product_id>` and stores the same naira amount multiplied by 100 in kobo.
+
+The update locked the expected variant rows and checked for SKU collisions,
+option modifiers, and price overrides. A rehearsal verified all eleven changed
+rows in the effective-price view and rolled back. A separate read after commit
+confirmed no placeholder SKUs remained. All eleven public product API responses
+returned the corrected SKU and price. The new prices range from ₦8,338 to
+₦60,300.
+
+The before and after snapshots are in
+`~/.local/state/thrift/backups/default-sku-{before,after}-20261226*.json`.
+To roll back, verify the rows still match the after snapshot and restore the
+original SKU and base price by variant ID in one transaction.
