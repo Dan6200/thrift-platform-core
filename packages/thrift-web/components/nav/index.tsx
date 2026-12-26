@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { useAtom } from 'jotai'
 import {
+  ChevronDown,
   Menu,
   Moon,
   Sun,
@@ -34,7 +35,7 @@ import {
 import { components } from './utils/nav-components'
 
 const control =
-  'inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-md px-1 text-sm font-bold hover:bg-accent sm:px-3'
+  'inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-full px-1 text-sm font-medium hover:bg-accent sm:px-3'
 
 export function Nav() {
   const [user, setUser] = useAtom(userAtom)
@@ -50,26 +51,31 @@ export function Nav() {
   }
 
   return (
-    <header className="border-b border-border bg-card">
+    <header className="border-b border-border/70 bg-background">
       <nav
         aria-label="Main navigation"
-        className="storefront-nav storefront-shell flex min-h-16 sm:min-h-20 flex-wrap items-center justify-between gap-y-1 px-2.5 py-2 sm:gap-x-2"
+        className="storefront-nav storefront-shell grid min-h-16 grid-cols-[auto_auto_minmax(2.75rem,1fr)_repeat(3,auto)] items-center md:min-h-[4.625rem] md:gap-x-2 lg:grid-cols-[auto_auto_auto_minmax(2.75rem,1fr)_repeat(3,auto)]"
       >
         <Link
           href="/"
-          className="mr-auto sm:mr-4 font-serif text-3xl font-bold leading-none tracking-[-0.07em] text-primary"
+          className="inline-flex min-h-11 items-center font-serif text-[1.7rem] font-bold leading-none tracking-[-0.07em] text-primary sm:text-4xl lg:mr-5"
         >
           thrift.
         </Link>
-        <Link href="/products" className={`${control} hidden sm:inline-flex`}>
+        <Link href="/products" className={`${control} hidden lg:inline-flex`}>
           Shop
         </Link>
         <DropdownMenu>
           <DropdownMenuTrigger className={control} aria-label="Categories">
-            <Menu size={18} aria-hidden="true" />
             <span className="hidden md:inline">Categories</span>
+            <ChevronDown
+              size={15}
+              className="hidden md:block"
+              aria-hidden="true"
+            />
+            <Menu size={18} className="md:hidden" aria-hidden="true" />
           </DropdownMenuTrigger>
-          <DropdownMenuContent align="end">
+          <DropdownMenuContent align="start">
             <DropdownMenuItem asChild>
               <Link href="/products" className="min-h-11">
                 Shop all products
@@ -89,7 +95,7 @@ export function Nav() {
           <DialogTrigger asChild>
             <button
               type="button"
-              className={`${control} sm:ml-auto sm:w-[clamp(7rem,16vw,17rem)] sm:justify-start sm:rounded-full sm:bg-muted sm:font-normal`}
+              className={`${control} w-full max-w-[26rem] justify-self-center sm:justify-start sm:gap-2.5 sm:bg-muted/70 sm:px-4 sm:font-normal sm:text-muted-foreground`}
               aria-label="Search products"
             >
               <SearchIcon size={18} aria-hidden="true" />
@@ -170,7 +176,7 @@ export function Nav() {
           className={control}
         >
           <ShoppingBag size={18} aria-hidden="true" />
-          <span className="hidden sm:inline">Bag</span>
+          <span className="hidden lg:inline">Bag</span>
           <span
             aria-hidden="true"
             className="min-w-3 text-center text-xs tabular-nums text-muted-foreground"
