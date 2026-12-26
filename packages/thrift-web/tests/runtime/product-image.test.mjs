@@ -19,3 +19,14 @@ test('product page renders a current, loadable API image URL', async () => {
   assert.equal(asset.status, 200)
   assert.match(asset.headers.get('content-type') ?? '', /^image\//)
 })
+
+test('product pages show buying controls without displaying the inventory SKU', async () => {
+  const web = process.env.SMOKE_WEB_URL
+  assert.ok(web, 'Set SMOKE_WEB_URL to the storefront')
+  const response = await fetch(new URL('/products/9', web), { signal: AbortSignal.timeout(20000) })
+  assert.equal(response.status, 200)
+  const html = await response.text()
+  assert.match(html, /Plush Toy Bear/)
+  assert.match(html, /Add To Cart/)
+  assert.doesNotMatch(html, />SKU:/i, 'The buying panel should not display inventory SKUs')
+})
