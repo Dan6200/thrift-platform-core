@@ -291,7 +291,7 @@ export default function CheckoutPage() {
                       {item.product_title}
                     </p>
                     <p className="text-xs text-muted-foreground">
-                      {item.sku} × {item.quantity}
+                      Quantity {item.quantity}
                     </p>
                   </div>
                   <p className="whitespace-nowrap">

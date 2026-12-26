@@ -79,11 +79,6 @@ export function ProductDetails({
         {product.title.replace(/\u00A0/, ' ')}
       </h1>
       <Price kobo={price} />
-      {selectedVariant && (
-        <p className="text-sm text-muted-foreground mb-1">
-          SKU: {selectedVariant.sku}
-        </p>
-      )}
       <div className="text-md flex mb-4">
         <p>
           Items left:{'\u00A0'.repeat(4)}
