@@ -45,3 +45,73 @@ async function auditSearchControls(
     throw new Error('Closing search must restore focus to its trigger')
   }
 }
+
+async function auditStorefrontFocus(page, origin) {
+  const outline = (locator) =>
+    locator.evaluate((element) => {
+      const css = getComputedStyle(element)
+      return { style: css.outlineStyle, offset: css.outlineOffset }
+    })
+
+  for (const mode of ['light', 'dark']) {
+    await page.emulateMedia({ colorScheme: mode, reducedMotion: 'reduce' })
+    await page.goto(origin, { waitUntil: 'domcontentloaded' })
+    await page.waitForFunction(
+      (theme) => document.documentElement.classList.contains(theme),
+      mode,
+    )
+    await page.keyboard.press('Tab')
+    await page.getByRole('button', { name: 'Search products' }).focus()
+    await page.keyboard.press('Enter')
+    const dialog = page.getByRole('dialog', { name: 'Search products' })
+    await dialog.waitFor()
+    if (
+      await dialog.evaluate((element) => {
+        const css = getComputedStyle(element)
+        return css.borderTopColor === css.color
+      })
+    ) {
+      throw new Error(
+        `The ${mode} dialog should use a surface border, not the text color`,
+      )
+    }
+
+    const field = dialog.locator('.search-field')
+    const input = field.getByRole('searchbox')
+    await input.focus()
+    const fieldFocus = await outline(field)
+    if (
+      fieldFocus.style !== 'solid' ||
+      (await outline(input)).style !== 'none'
+    ) {
+      throw new Error(
+        'The search input and field should share one focus indicator',
+      )
+    }
+
+    const submit = field.locator('button[type="submit"]')
+    await submit.focus()
+    if (
+      (await outline(field)).style !== 'none' ||
+      (await outline(submit)).style !== 'solid'
+    ) {
+      throw new Error(
+        'The focused search button should be the only element outlined',
+      )
+    }
+
+    await page.keyboard.press('Escape')
+    await dialog.waitFor({ state: 'hidden' })
+    const category = page
+      .getByRole('region', { name: 'Shop by category' })
+      .getByRole('link')
+      .first()
+    await category.focus()
+    const categoryFocus = await outline(category)
+    if (categoryFocus.style !== 'solid' || categoryFocus.offset !== '1px') {
+      throw new Error(
+        `The ${mode} category needs visible focus close to the card edge`,
+      )
+    }
+  }
+}
