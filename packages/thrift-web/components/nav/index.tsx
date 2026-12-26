@@ -14,6 +14,7 @@ import {
 import { useState } from 'react'
 import { userAtom } from '@/atoms'
 import { useCart } from '@/lib/cart/use-cart'
+import { cn } from '@/lib/utils'
 import { signOutWrapper } from '@/app/auth'
 import Search from '@/components/search'
 import { useTheme } from 'next-themes'
@@ -62,7 +63,7 @@ export function Nav() {
         >
           thrift.
         </Link>
-        <Link href="/products" className={`${control} hidden lg:inline-flex`}>
+        <Link href="/products" className={cn(control, 'hidden lg:inline-flex')}>
           Shop
         </Link>
         <DropdownMenu>
