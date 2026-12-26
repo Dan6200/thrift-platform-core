@@ -35,7 +35,7 @@ export default function Home() {
               <li key={href}>
                 <Link
                   href={href}
-                  className="group flex h-full min-h-16 items-center gap-2.5 rounded-xl border border-border/70 bg-card px-2.5 py-2 text-sm font-medium hover:border-primary/60 hover:text-primary sm:gap-3 sm:px-3"
+                  className="group flex h-full min-h-16 items-center gap-2.5 rounded-xl border border-border/70 bg-card px-2.5 py-2 text-sm font-medium hover:border-border hover:bg-accent/40 hover:text-primary sm:gap-3 sm:px-3"
                 >
                   <span className="grid size-8 shrink-0 place-items-center rounded-full bg-primary/10 text-primary">
                     <Icon size={18} aria-hidden="true" />

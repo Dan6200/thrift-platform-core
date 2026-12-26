@@ -309,9 +309,9 @@ body {
   --muted-foreground: #555e53;
   --accent: #e3eee3;
   --accent-foreground: #234d40;
-  --border: #dddace;
+  --border: #e8e4d9;
   --input: #cbc8ba;
-  --ring: #225447;
+  --ring: #526f61;
 }
 
 .dark {
@@ -325,9 +325,17 @@ body {
   --muted-foreground: #b8c6ba;
   --accent: #303e34;
   --accent-foreground: #e2f4e6;
-  --border: #46564c;
+  --border: #344139;
   --input: #66796b;
-  --ring: #a8d9bd;
+  --ring: #7fa28c;
+}
+
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--border);
+  }
 }
 
 .storefront-shell {
@@ -348,7 +356,7 @@ body {
   [tabindex]:not([tabindex='-1'])
 ):focus-visible {
   outline: 2px solid var(--focus-color, var(--ring));
-  outline-offset: 2px;
+  outline-offset: 1px;
 }
 
 /* Modal containers can receive programmatic focus when they open. */
@@ -363,7 +371,7 @@ body {
 /* Keep keyboard location visible without boxing the header controls. */
 .storefront-nav :is(a, button):focus-visible {
   outline: none;
-  box-shadow: inset 0 -2px var(--primary);
+  box-shadow: inset 0 -2px var(--ring);
   background-color: var(--accent);
 }
 @media (forced-colors: active) {
@@ -374,7 +382,7 @@ body {
 
 /* Fields keep a single indicator inside their edge. */
 :where(input, select, textarea):focus-visible,
-.search-field:focus-within {
+.search-field:has(input:focus) {
   outline: 2px solid var(--focus-color, var(--ring));
   outline-offset: -2px;
 }
@@ -384,7 +392,7 @@ body {
 }
 
 .storefront-hero {
-  --focus-color: #ffe2ac;
+  --focus-color: #c7b183;
 }
 
 .hero-photo,
