@@ -156,15 +156,25 @@ async function auditEditorialLayout(page, origin) {
   ) {
     throw new Error('The storefront overflows at 320px')
   }
+  if (await nav.getByRole('link', { name: 'Shop', exact: true }).isVisible()) {
+    throw new Error('Shop must collapse into Categories in the mobile header')
+  }
+  const mobileNav = await nav.boundingBox()
   for (const control of [
     nav.getByRole('button', { name: 'Categories' }),
     search,
     nav.getByRole('button', { name: 'Account' }),
+    nav.getByRole('button', { name: 'Appearance' }),
     nav.getByRole('link', { name: /Shopping cart/ }),
   ]) {
     const box = await control.boundingBox()
     if (box.width < 44 || box.height < 44 || box.x + box.width > 320) {
       throw new Error('The mobile header must keep its controls reachable')
+    }
+    if (
+      Math.abs(box.y + box.height / 2 - mobileNav.y - mobileNav.height / 2) > 1
+    ) {
+      throw new Error('The mobile header controls must fit in one row')
     }
   }
 }
