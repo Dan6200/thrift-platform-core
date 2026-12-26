@@ -135,7 +135,9 @@ async function auditEditorialLayout(page, origin) {
   const desktopHero = await hero.boundingBox()
   const desktopPhoto = await photo.boundingBox()
   if (desktopPhoto.width < desktopHero.width * 0.65) {
-    throw new Error('The collection photography should occupy most of the desktop hero')
+    throw new Error(
+      'The collection photography should occupy most of the desktop hero',
+    )
   }
   if ((await search.boundingBox()).width < 250) {
     throw new Error('Desktop search should have a visible field-sized target')
@@ -147,7 +149,11 @@ async function auditEditorialLayout(page, origin) {
   if (mobilePhoto.y >= title.y) {
     throw new Error('The collection photograph should lead the mobile hero')
   }
-  if (!(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))) {
+  if (
+    !(await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ))
+  ) {
     throw new Error('The storefront overflows at 320px')
   }
   for (const control of [
