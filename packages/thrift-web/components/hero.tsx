@@ -14,8 +14,7 @@ const slides = [
     description:
       'Shop fashion, electronics, and everyday essentials from independent sellers.',
     image: fashion,
-    imagePosition: 'object-[center_49%]',
-    tone: 'bg-[#1b352c]',
+    imagePosition: 'object-[center_75%]',
     actionClass: 'bg-[#f2e1bb] text-[#27271f] hover:bg-[#fff1d2]',
     href: '/products',
     cta: 'Shop all products',
@@ -27,7 +26,6 @@ const slides = [
       'Explore laptops, headphones, and accessories for work, play, and everything in between.',
     image: workspace,
     imagePosition: 'object-center',
-    tone: 'bg-[#233438]',
     actionClass: 'bg-[#d5e8e4] text-[#203635] hover:bg-[#e7f4f1]',
     href: '/categories/electronics',
     cta: 'Explore electronics',
@@ -38,7 +36,6 @@ const slides = [
       'Browse women’s clothing and accessories from independent sellers.',
     image: wardrobe,
     imagePosition: 'object-[center_63%]',
-    tone: 'bg-[#3e3029]',
     actionClass: 'bg-[#f2dbca] text-[#3b2a22] hover:bg-[#fff0e5]',
     href: '/subcategories/womens-fashion',
     cta: 'Shop women’s fashion',
@@ -92,9 +89,9 @@ export function Hero() {
       onFocusCapture={(event) => {
         if (event.target.matches(':focus-visible')) setAutoplayOverride(false)
       }}
-      className={`storefront-hero grid overflow-hidden rounded-2xl border border-white/15 text-[#fffaef] motion-safe:transition-colors motion-safe:duration-[420ms] md:grid-cols-[1.05fr_1fr] ${slide.tone}`}
+      className="storefront-hero relative isolate grid overflow-hidden rounded-3xl bg-[#142820] text-[#fffaef] md:min-h-[31rem] lg:min-h-[34rem]"
     >
-      <div className="flex min-w-0 flex-col px-6 py-6 sm:px-10 sm:py-9 lg:px-14 lg:py-10">
+      <div className="relative z-10 col-start-1 row-start-2 flex min-w-0 flex-col px-5 pb-4 pt-6 sm:px-9 sm:pb-6 md:row-start-1 md:w-[56%] md:py-8 lg:px-14 lg:py-10">
         <div className="grid flex-1">
           {slides.map(
             (
@@ -110,16 +107,16 @@ export function Hero() {
                   data-active-copy={isActive || undefined}
                   className="hero-copy col-start-1 row-start-1 flex flex-col items-start justify-center"
                 >
-                  <Heading className="whitespace-pre-line font-serif text-[clamp(2.4rem,5.7vw,5.5rem)] leading-[1.04] tracking-[-0.055em]">
+                  <Heading className="whitespace-pre-line font-serif text-[clamp(2.25rem,6vw,5.55rem)] leading-[0.99] tracking-[-0.045em]">
                     {title}
                   </Heading>
-                  <p className="mt-4 max-w-sm text-base leading-relaxed text-[#ecede3] sm:text-lg">
+                  <p className="mt-4 max-w-[32ch] text-sm leading-relaxed text-[#ecede3] sm:text-lg">
                     {description}
                   </p>
-                  <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-1 sm:mt-7">
+                  <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1 sm:mt-7">
                     <Link
                       href={href}
-                      className={`inline-flex min-h-12 items-center gap-3 rounded-md px-5 font-bold ${actionClass}`}
+                      className={`inline-flex min-h-12 items-center gap-3 rounded-full px-5 font-bold ${actionClass}`}
                     >
                       {cta} <ArrowUpRight size={18} aria-hidden="true" />
                     </Link>
@@ -142,7 +139,7 @@ export function Hero() {
             type="button"
             aria-label="Previous slide"
             onClick={() => move(-1)}
-            className="grid size-11 place-items-center rounded-full border border-white/35 hover:bg-white/10"
+            className="grid size-11 place-items-center rounded-full hover:bg-white/10"
           >
             <ArrowLeft size={19} aria-hidden="true" />
           </button>
@@ -150,7 +147,7 @@ export function Hero() {
             type="button"
             aria-label="Next slide"
             onClick={() => move(1)}
-            className="grid size-11 place-items-center rounded-full border border-white/35 hover:bg-white/10"
+            className="grid size-11 place-items-center rounded-full hover:bg-white/10"
           >
             <ArrowRight size={19} aria-hidden="true" />
           </button>
@@ -179,7 +176,7 @@ export function Hero() {
             type="button"
             aria-label={playing ? 'Pause slideshow' : 'Play slideshow'}
             onClick={() => setAutoplayOverride(!playing)}
-            className="grid size-11 place-items-center rounded-full border border-white/35 hover:bg-white/10"
+            className="grid size-11 place-items-center rounded-full hover:bg-white/10"
           >
             <PlaybackIcon size={17} aria-hidden="true" />
           </button>
@@ -189,7 +186,7 @@ export function Hero() {
           >{`Slide ${active + 1} of ${slides.length}. ${slide.title.replace('\n', ' ')}`}</span>
         </div>
       </div>
-      <div className="relative aspect-[2/1] md:aspect-auto">
+      <div className="relative col-start-1 row-start-1 h-[clamp(10rem,49vw,20rem)] overflow-hidden md:absolute md:inset-y-0 md:left-[22%] md:right-0 md:h-auto">
         {slides.map(({ href, image, imagePosition }, index) => (
           <div
             key={href}
@@ -203,11 +200,15 @@ export function Hero() {
               priority={index === 0}
               loading={index === 0 ? undefined : 'eager'}
               fetchPriority={index === 0 ? undefined : 'low'}
-              sizes="(min-width: 1440px) 680px, (min-width: 768px) 48vw, 100vw"
+              sizes="(min-width: 1440px) 1050px, (min-width: 768px) 77vw, 100vw"
               className={`object-cover ${imagePosition}`}
             />
           </div>
         ))}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-linear-to-t from-[#142820]/45 via-transparent to-transparent md:bg-[linear-gradient(90deg,#142820_0%,#142820_11%,rgb(20_40_32_/_0.88)_29%,rgb(20_40_32_/_0.31)_56%,transparent_85%)]"
+        />
       </div>
     </section>
   )
