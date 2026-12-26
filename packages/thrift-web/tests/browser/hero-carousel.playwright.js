@@ -122,3 +122,43 @@ async function auditHeroTransition(page, origin) {
     throw new Error('Reduced motion should disable the image fade')
   }
 }
+
+async function auditEditorialLayout(page, origin) {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.setViewportSize({ width: 1440, height: 1000 })
+  await page.goto(origin, { waitUntil: 'domcontentloaded' })
+  const hero = page.getByRole('region', { name: 'Featured collections' })
+  const photo = hero.locator('[data-active-image]')
+  const nav = page.getByRole('navigation', { name: 'Main navigation' })
+  const search = nav.getByRole('button', { name: 'Search products' })
+
+  const desktopHero = await hero.boundingBox()
+  const desktopPhoto = await photo.boundingBox()
+  if (desktopPhoto.width < desktopHero.width * 0.65) {
+    throw new Error('The collection photography should occupy most of the desktop hero')
+  }
+  if ((await search.boundingBox()).width < 250) {
+    throw new Error('Desktop search should have a visible field-sized target')
+  }
+
+  await page.setViewportSize({ width: 320, height: 800 })
+  const mobilePhoto = await photo.boundingBox()
+  const title = await hero.getByRole('heading', { level: 1 }).boundingBox()
+  if (mobilePhoto.y >= title.y) {
+    throw new Error('The collection photograph should lead the mobile hero')
+  }
+  if (!(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))) {
+    throw new Error('The storefront overflows at 320px')
+  }
+  for (const control of [
+    nav.getByRole('button', { name: 'Categories' }),
+    search,
+    nav.getByRole('button', { name: 'Account' }),
+    nav.getByRole('link', { name: /Shopping cart/ }),
+  ]) {
+    const box = await control.boundingBox()
+    if (box.width < 44 || box.height < 44 || box.x + box.width > 320) {
+      throw new Error('The mobile header must keep its controls reachable')
+    }
+  }
+}
