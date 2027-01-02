@@ -62,19 +62,21 @@ export function Product({ product }: { product: ProductType }) {
       </GoBackLink>
 
       {/* Main Product Card */}
-      <Card className="grid gap-0 rounded-2xl overflow-hidden md:grid-cols-2">
+      <Card className="grid items-stretch gap-0 rounded-2xl border-0 bg-card shadow-none md:grid-cols-[1.15fr_1fr]">
         {/* Left Side: Image */}
-        <CardContent className="min-w-0 bg-muted p-0">
+        <CardContent className="min-w-0 overflow-hidden rounded-t-2xl bg-muted p-0 md:rounded-l-2xl md:rounded-tr-none">
           <ProductImage
             imgData={displayImg}
-            className="size-full aspect-square max-h-[38rem]"
+            className="aspect-square w-full xl:max-h-[38rem]"
             width={640}
-            height={512}
+            height={640}
+            fit="contain"
+            alt={product.title}
           />
         </CardContent>
 
         {/* Right Side: Details */}
-        <CardContent className="min-w-0 p-5 sm:p-8 lg:p-10">
+        <CardContent className="min-w-0 self-center p-6 sm:p-8 lg:p-12">
           <ProductDetails
             product={product}
             selectedVariant={selectedVariant}

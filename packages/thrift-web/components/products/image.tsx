@@ -13,6 +13,7 @@ export function ProductImage({
   height,
   src: srcProp,
   alt: altProp,
+  fit = 'cover',
 }: {
   className: string
   width: number
@@ -20,6 +21,7 @@ export function ProductImage({
   imgData?: ImgData | undefined
   src?: string | null
   alt?: string
+  fit?: 'contain' | 'cover'
 }) {
   const [errored, setErrored] = useState(false)
   const src = srcProp ?? imgData?.filepath
@@ -40,7 +42,7 @@ export function ProductImage({
   const alt =
     altProp ?? imgData?.description ?? imgData?.filename ?? 'Product image'
   const style = {
-    objectFit: 'cover' as const,
+    objectFit: fit,
     objectPosition: 'center' as const,
   }
   const onError = () => setErrored(true)

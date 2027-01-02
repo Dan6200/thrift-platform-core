@@ -20,20 +20,24 @@ export function QuantitySelector({
   minQuantity = 1,
 }: QuantitySelectorProps) {
   return (
-    <div className="flex h-10 items-center border border-border bg-transparent w-32 justify-between p-0 rounded-md overflow-clip">
+    <div className="flex h-11 w-36 items-center justify-between rounded-lg border border-border">
       <Button
+        type="button"
+        aria-label="Decrease quantity"
         onClick={onDecrease}
-        variant={'outline'}
-        className="p-2 border-r border-y-0 border-l-0 bg-transparent h-full rounded-none m-0"
+        variant="ghost"
+        className="size-11 shrink-0 p-0"
         disabled={quantity <= minQuantity}
       >
         <Minus className="w-4" />
       </Button>
-      <p className="mx-auto p-1 font-semibold">{quantity}</p>
+      <p className="mx-auto px-1 font-semibold tabular-nums">{quantity}</p>
       <Button
+        type="button"
+        aria-label="Increase quantity"
         onClick={onIncrease}
-        variant={'outline'}
-        className="p-2 border-l border-y-0 border-r-0 bg-transparent h-full rounded-none m-0"
+        variant="ghost"
+        className="size-11 shrink-0 p-0"
         disabled={maxQuantity !== undefined && quantity >= maxQuantity}
       >
         <Plus className="w-4" />

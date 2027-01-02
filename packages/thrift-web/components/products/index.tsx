@@ -3,6 +3,7 @@ import { ProductsTiles } from './tiles'
 import getProducts from '@/app/products/get-products'
 import { Suspense } from 'react'
 import { ProductsTilesSkeleton } from './tiles-skeleton'
+import { CategoryLinks } from './category-links'
 
 type CatalogQuery = Promise<{ [key: string]: string[] | string | undefined }>
 
@@ -39,7 +40,10 @@ async function ProductResults({
 export function Products({ searchParams }: { searchParams: CatalogQuery }) {
   return (
     <main className="storefront-shell space-y-6 py-8 sm:py-12">
-      <h1 className="storefront-heading">Shop all products</h1>
+      <div className="space-y-5 border-b pb-6">
+        <h1 className="storefront-heading sm:text-5xl">Shop all products</h1>
+        <CategoryLinks />
+      </div>
       <Suspense fallback={<ProductsTilesSkeleton />}>
         <ProductResults searchParams={searchParams} />
       </Suspense>

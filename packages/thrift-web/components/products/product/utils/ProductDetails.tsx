@@ -5,7 +5,7 @@ import { useToast } from '@/components/ui/use-toast'
 import { Product as ProductType, ProductVariant } from '@/types/products'
 import { Price } from './price'
 import { VariantSelector } from './variant-selector'
-import { ShoppingCartIcon, Plus, Zap } from 'lucide-react'
+import { ShoppingBag } from 'lucide-react'
 import { useState } from 'react'
 import { QuantitySelector } from '@/components/ui/quantity-selector'
 import { useRouter } from 'next/navigation'
@@ -68,23 +68,29 @@ export function ProductDetails({
 
   const price =
     selectedVariant?.effective_price ?? selectedVariant?.base_price ?? null
-  const disabled =
-    !selectedVariant ||
-    selectedVariant.quantity_available === 0 ||
-    addToCart.isPending
+  const available = selectedVariant?.quantity_available ?? 0
+  const stock =
+    available === 0
+      ? 'Out of stock'
+      : available <= 5
+        ? `Only ${available} available`
+        : 'In stock'
+  const disabled = !selectedVariant || available === 0 || addToCart.isPending
 
   return (
-    <div className="flex flex-col w-full h-full justify-center">
-      <h1 className="storefront-heading mb-5 break-words">
+    <section aria-label="Purchase options" className="flex w-full flex-col">
+      {product.category_name && (
+        <p className="mb-2 text-sm text-muted-foreground">
+          {product.category_name}
+        </p>
+      )}
+      <h1 className="storefront-heading mb-3 break-words sm:text-4xl">
         {product.title.replace(/\u00A0/, ' ')}
       </h1>
       <Price kobo={price} />
-      <div className="text-md flex mb-4">
-        <p>
-          Items left:{'\u00A0'.repeat(4)}
-          {selectedVariant?.quantity_available ?? 0}
-        </p>
-      </div>
+      <p role="status" className="mt-2 mb-6 text-sm text-muted-foreground">
+        {stock}
+      </p>
       {product.variants && product.variants.length > 0 && (
         <VariantSelector
           variants={product.variants}
@@ -92,26 +98,23 @@ export function ProductDetails({
           onOptionSelect={onOptionSelect}
         />
       )}
-      <div className="flex items-center gap-4 my-4">
+      <div className="my-5 flex flex-wrap items-center gap-3">
+        <p className="text-sm font-semibold">Quantity</p>
         <QuantitySelector
           quantity={quantity}
           onIncrease={() => setQuantity((q) => q + 1)}
           onDecrease={() => setQuantity((q) => q - 1)}
           maxQuantity={selectedVariant?.quantity_available}
         />
-        <p className="text-sm text-muted-foreground">Select Quantity</p>
       </div>
-      <div className="flex flex-col w-full my-4 gap-4 justify-between">
+      <div className="flex w-full flex-col gap-3">
         <Button
           className="text-base h-12 font-bold w-full"
           onClick={() => handleAdd(false)}
           disabled={disabled}
         >
+          <ShoppingBag aria-hidden="true" />
           Add To Cart
-          <span className="flex ml-2">
-            <ShoppingCartIcon className="w-6" />
-            <Plus className="w-6" />
-          </span>
         </Button>
         <Button
           variant="outline"
@@ -120,9 +123,8 @@ export function ProductDetails({
           disabled={disabled}
         >
           Buy Now
-          <Zap className="w-6 ml-2" />
         </Button>
       </div>
-    </div>
+    </section>
   )
 }

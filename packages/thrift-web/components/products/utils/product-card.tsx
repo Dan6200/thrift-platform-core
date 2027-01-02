@@ -19,9 +19,9 @@ export default function ProductCard({ product }: { product: Product }) {
   return (
     <Link
       href={`/products/${product.product_id}`}
-      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card hover:border-primary"
+      className="group flex h-full flex-col gap-3 rounded-xl"
     >
-      <div className="aspect-square overflow-hidden bg-muted">
+      <div className="aspect-[5/4] overflow-hidden rounded-xl bg-muted">
         <ProductImage
           imgData={image}
           alt=""
@@ -30,18 +30,18 @@ export default function ProductCard({ product }: { product: Product }) {
           height={400}
         />
       </div>
-      <div className="flex flex-1 flex-col items-start gap-2 p-3 sm:p-4">
+      <div className="flex flex-1 flex-col items-start gap-1 px-1">
         {product.category_name && (
           <p className="text-xs text-muted-foreground">
             {product.category_name}
           </p>
         )}
-        <h3 className="font-bold break-words group-hover:underline">
+        <h3 className="break-words font-bold leading-snug group-hover:underline">
           {product.title}
         </h3>
         <div className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-1 pt-1">
           {price != null && (
-            <p className="font-bold text-primary">{formatNaira(price)}</p>
+            <p className="font-bold tabular-nums">{formatNaira(price)}</p>
           )}
           {Boolean(product.review_count) && product.average_rating != null && (
             <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">

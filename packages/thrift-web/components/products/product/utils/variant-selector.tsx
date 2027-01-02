@@ -64,10 +64,12 @@ export function VariantSelector({
                     <button
                       key={value}
                       type="button"
+                      aria-label={value}
+                      aria-pressed={isSelected}
                       onClick={() => onOptionSelect(name, value)}
                       className={cn(
-                        'w-8 h-8 rounded-full border-4 transition-transform transform hover:scale-110',
-                        isSelected ? 'border-primary' : 'border-white/20',
+                        'size-11 rounded-full border-2 p-1 transition-colors hover:bg-accent',
+                        isSelected ? 'border-primary' : 'border-border',
                       )}
                       title={value}
                     >
@@ -84,6 +86,9 @@ export function VariantSelector({
                   return (
                     <Button
                       key={value}
+                      type="button"
+                      aria-pressed={isSelected}
+                      className="min-h-11 min-w-11"
                       variant={isSelected ? 'default' : 'outline'}
                       onClick={() => onOptionSelect(name, value)}
                     >

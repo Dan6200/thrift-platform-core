@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation'
 import getProducts from '@/app/products/get-products'
 import { ProductsTiles } from './tiles'
 import ServerPagination from './ServerPagination'
+import { CategoryLinks } from './category-links'
 export async function CatalogSection({
   kind,
   slug,
@@ -36,7 +37,10 @@ export async function CatalogSection({
       slug)
   return (
     <section className="storefront-shell space-y-6 py-8 sm:py-12">
-      <h1 className="storefront-heading">{title}</h1>
+      <div className="space-y-5 border-b pb-6">
+        <h1 className="storefront-heading sm:text-5xl">{title}</h1>
+        <CategoryLinks />
+      </div>
       <ProductsTiles productsToDisplay={data.products} />
       {data.total_count > limit && (
         <ServerPagination
