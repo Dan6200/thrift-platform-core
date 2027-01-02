@@ -24,7 +24,7 @@ async function auditHeroCarousel(page, origin = 'http://127.0.0.1:3103') {
       .evaluate((image) => image.decode())
   }
 
-  await check('Find your next favorite.', 'Shop all products', '/products')
+  await check('Find something worth keeping.', 'Shop all products', '/products')
   await next.focus()
   await page.keyboard.press('Enter')
   await check(
@@ -42,7 +42,7 @@ async function auditHeroCarousel(page, origin = 'http://127.0.0.1:3103') {
     '/subcategories/womens-fashion',
   )
   await next.click()
-  await check('Find your next favorite.', 'Shop all products', '/products')
+  await check('Find something worth keeping.', 'Shop all products', '/products')
   await previous.click()
   await check(
     'Make it your style.',
@@ -134,9 +134,15 @@ async function auditEditorialLayout(page, origin) {
 
   const desktopHero = await hero.boundingBox()
   const desktopPhoto = await photo.boundingBox()
-  if (desktopPhoto.width < desktopHero.width * 0.65) {
+  const desktopTitle = await hero
+    .getByRole('heading', { level: 1 })
+    .boundingBox()
+  if (
+    desktopPhoto.width < desktopHero.width * 0.48 ||
+    desktopPhoto.x + desktopPhoto.width > desktopTitle.x
+  ) {
     throw new Error(
-      'The collection photography should occupy most of the desktop hero',
+      'The desktop photo and headline need separate, generous columns',
     )
   }
   if ((await search.boundingBox()).width < 250) {
@@ -176,5 +182,19 @@ async function auditEditorialLayout(page, origin) {
     ) {
       throw new Error('The mobile header controls must fit in one row')
     }
+  }
+
+  await page.keyboard.press('Tab')
+  const skip = page.getByRole('link', { name: 'Skip to content' })
+  if (!(await skip.evaluate((link) => link === document.activeElement))) {
+    throw new Error('The first keyboard stop should skip the shared navigation')
+  }
+  await page.keyboard.press('Enter')
+  if (
+    !(await page
+      .locator('#storefront-content')
+      .evaluate((main) => main === document.activeElement))
+  ) {
+    throw new Error('The skip link must move focus past the header')
   }
 }
