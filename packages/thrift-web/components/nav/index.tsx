@@ -36,7 +36,7 @@ import {
 import { components } from './utils/nav-components'
 
 const control =
-  'inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-full px-1 text-sm font-medium hover:bg-accent sm:px-3'
+  'inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-lg px-1 text-sm font-semibold hover:bg-accent/65 sm:px-3'
 
 export function Nav() {
   const [user, setUser] = useAtom(userAtom)
@@ -59,9 +59,9 @@ export function Nav() {
       >
         <Link
           href="/"
-          className="inline-flex min-h-11 items-center font-serif text-[1.7rem] font-bold leading-none tracking-[-0.07em] text-primary sm:text-4xl lg:mr-5"
+          className="inline-flex min-h-11 items-center font-serif text-[1.7rem] font-bold leading-none tracking-[-0.07em] text-foreground sm:text-4xl lg:mr-5"
         >
-          thrift.
+          thrift<span className="text-primary">.</span>
         </Link>
         <Link href="/products" className={cn(control, 'hidden lg:inline-flex')}>
           Shop
@@ -96,11 +96,11 @@ export function Nav() {
           <DialogTrigger asChild>
             <button
               type="button"
-              className={`${control} w-full max-w-[26rem] justify-self-center sm:justify-start sm:gap-2.5 sm:bg-muted/70 sm:px-4 sm:font-normal sm:text-muted-foreground`}
+              className={`${control} w-full max-w-[26rem] justify-self-center sm:justify-start sm:gap-2.5 sm:bg-muted sm:px-4 sm:font-normal sm:text-muted-foreground`}
               aria-label="Search products"
             >
               <SearchIcon size={18} aria-hidden="true" />
-              <span className="hidden sm:inline">Search products</span>
+              <span className="hidden sm:inline">Search the marketplace</span>
             </button>
           </DialogTrigger>
           <DialogContent
@@ -180,7 +180,7 @@ export function Nav() {
           <span className="hidden lg:inline">Bag</span>
           <span
             aria-hidden="true"
-            className="min-w-3 text-center text-xs tabular-nums text-muted-foreground"
+            className="min-w-3 text-center text-xs tabular-nums text-primary"
           >
             {total}
           </span>

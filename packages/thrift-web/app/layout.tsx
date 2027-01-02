@@ -26,8 +26,16 @@ export default function RootLayout({
       <body className={`${font.className} bg-background text-foreground`}>
         <Providers>
           <Resizer>
+            <a
+              href="#storefront-content"
+              className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-card focus:px-4 focus:py-3 focus:font-semibold"
+            >
+              Skip to content
+            </a>
             <Nav />
-            {children}
+            <div id="storefront-content" tabIndex={-1}>
+              {children}
+            </div>
           </Resizer>
           <Toaster />
         </Providers>

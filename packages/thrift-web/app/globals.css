@@ -299,35 +299,45 @@ body {
 }
 
 :root {
-  --background: #f9f6ee;
-  --foreground: #242b25;
-  --card: #fffdf7;
-  --popover: #fffdf7;
-  --primary: #225447;
-  --primary-foreground: #fffdf7;
-  --muted: #eeebe1;
-  --muted-foreground: #555e53;
-  --accent: #e3eee3;
-  --accent-foreground: #234d40;
-  --border: #e8e4d9;
-  --input: #cbc8ba;
-  --ring: #526f61;
+  --background: #f9f6f0;
+  --foreground: #25201c;
+  --card: #fffdf8;
+  --card-foreground: #25201c;
+  --popover: #fffdf8;
+  --popover-foreground: #25201c;
+  --primary: #783c25;
+  --primary-foreground: #fffaf2;
+  --secondary: #eee7dd;
+  --secondary-foreground: #302721;
+  --muted: #f0ebe3;
+  --muted-foreground: #64584f;
+  --accent: #f1e3d4;
+  --accent-foreground: #512c1e;
+  --border: #e8e0d5;
+  --input: #aea091;
+  --ring: #865b43;
+  --feature-surface: #efe6d8;
 }
 
 .dark {
-  --background: #141815;
-  --foreground: #f4f2e8;
-  --card: #1d241f;
-  --popover: #242d26;
-  --primary: #a8d9bd;
-  --primary-foreground: #14271e;
-  --muted: #28312a;
-  --muted-foreground: #b8c6ba;
-  --accent: #303e34;
-  --accent-foreground: #e2f4e6;
-  --border: #344139;
-  --input: #66796b;
-  --ring: #7fa28c;
+  --background: #191614;
+  --foreground: #f8eee3;
+  --card: #231e1b;
+  --card-foreground: #f8eee3;
+  --popover: #2b2420;
+  --popover-foreground: #f8eee3;
+  --primary: #efb98e;
+  --primary-foreground: #2f1c13;
+  --secondary: #352b24;
+  --secondary-foreground: #f1e4d8;
+  --muted: #2f2824;
+  --muted-foreground: #cbb9a9;
+  --accent: #433128;
+  --accent-foreground: #f4dcc8;
+  --border: #3d332c;
+  --input: #877367;
+  --ring: #c79473;
+  --feature-surface: #302620;
 }
 
 @layer base {
@@ -365,7 +375,7 @@ body {
 }
 
 .storefront-grid {
-  @apply grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4 xl:grid-cols-5;
+  @apply grid grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-3 sm:gap-x-5 md:gap-y-8 lg:grid-cols-4;
 }
 
 /* Keep keyboard location visible without boxing the header controls. */
@@ -389,10 +399,6 @@ body {
 
 .search-field input:focus-visible {
   outline: none;
-}
-
-.storefront-hero {
-  --focus-color: #c7b183;
 }
 
 .hero-photo,
